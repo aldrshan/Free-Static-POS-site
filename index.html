@@ -1,0 +1,3586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Mega Snack Shack &amp; Drink Stand ⚡</title>
+
+    <!-- ======================================================================
+         🛠️ OWNER STUDIO & CONFIGURATION GUIDE
+         - VISUALLY EDIT STORE & GENERATE QR: Add ?setup or #setup to your URL
+           (e.g., https://yourusername.github.io/your-repo/?setup or open
+           index.html#setup locally), configure products/prices, download your
+           updated index.html for GitHub, and generate your permanent QR code!
+         - ZERO HANDLES IN CODE: Cash App, Venmo, and PayPal handles live ONLY
+           inside your obfuscated QR code (?k=...) so your QR sign never needs
+           to be reprinted when you update products or prices in index.html.
+         - MANUAL GITHUB EDITS: You can also edit prices, soldOut, or items
+           directly below. All objects are deep-frozen in storefront mode.
+         ====================================================================== -->
+    <script id="owner-menu-variables">
+        const STAND_CONFIG = Object.freeze({
+            title: 'Mega Snack Shack',
+            subtitle: 'Hover or tap any item to see it go wild!',
+            marqueeText: '⚡ ICE COLD DRINKS & MEGA CRUNCHY SNACKS ⚡ TAP ANY CARD TO ADD TO YOUR STASH ⚡ ZERO TAX, ALL VIBES ⚡'
+        });
+
+        const CATEGORY_VARIABLES = Object.freeze([
+            Object.freeze({ id: 'drinks', title: 'Chilled Drinks', icon: '🥤', themeClass: 'drinks-tag' }),
+            Object.freeze({ id: 'snacks', title: 'Crunchy & Sweet Snacks', icon: '🍿', themeClass: 'snacks-tag' })
+        ]);
+
+        const MENU_VARIABLES = Object.freeze([
+            // --- CHILLED DRINKS ---
+            Object.freeze({ id: 'red-bull',    name: 'Red Bull',           price: 2.50, category: 'drinks', art: 'red-bull',    tagline: 'Sprouts wings & zooms!',          callout: 'WINGS!! 🚀',    bg: '#DBEAFE', show: true, soldOut: false }),
+            Object.freeze({ id: 'monster',     name: 'Monster',            price: 2.00, category: 'drinks', art: 'monster',     tagline: 'Unleashes beast roar!',           callout: 'ROAAAR!! 🦖',   bg: '#18181B', show: true, soldOut: false }),
+            Object.freeze({ id: 'cokes',       name: 'Cokes',              price: 0.75, category: 'drinks', art: 'cokes',       tagline: 'Fizzes & pops its top!',          callout: 'FIZZ POP! 🫧',  bg: '#FEE2E2', show: true, soldOut: false }),
+            Object.freeze({ id: 'water',       name: 'Water',              price: 0.25, category: 'drinks', art: 'water',       tagline: 'Mega splash wave wobble!',        callout: 'SPLASH! 💦',    bg: '#E0F2FE', show: true, soldOut: false }),
+
+            // --- CRUNCHY & SWEET SNACKS ---
+            Object.freeze({ id: 'gum',         name: 'Gum',                price: 1.00, category: 'snacks', art: 'gum',         tagline: 'Blows a giant bubble & POPS!',    callout: 'POP!! 🫧',      bg: '#FCE7F3', show: true, soldOut: false }),
+            Object.freeze({ id: 'beef-jerky',  name: 'Beef Jerky',         price: 1.50, category: 'snacks', art: 'beef-jerky',  tagline: 'Flexes huge protein muscles!',    callout: 'SO SWOLE! 💪',  bg: '#FFEDD5', show: true, soldOut: false }),
+            Object.freeze({ id: 'chips',       name: 'Chips',              price: 0.75, category: 'snacks', art: 'chips',       tagline: 'Crinkles & launches a chip!',     callout: 'CRUNCH!! 🥔',   bg: '#FEF9C3', show: true, soldOut: false }),
+            Object.freeze({ id: 'cookies',     name: 'Cookies',            price: 0.50, category: 'snacks', art: 'cookies',     tagline: 'Takes a giant cartoon bite!',     callout: 'NOM NOM! 🍪',   bg: '#FEF3C7', show: true, soldOut: false }),
+            Object.freeze({ id: 'candy-bars',  name: 'Candy Bars',         price: 1.00, category: 'snacks', art: 'candy-bars',  tagline: 'Unwraps & does a happy dance!',   callout: 'YUMM!! 🍫',     bg: '#F3E8FF', show: true, soldOut: false }),
+            Object.freeze({ id: 'rice-krispy', name: 'Rice Krispy Treats', price: 0.25, category: 'snacks', art: 'rice-krispy', tagline: 'Snap! Crackle! Pop! comic jump!', callout: 'SNAP! POP! 💥', bg: '#CCFBF1', show: true, soldOut: false }),
+            Object.freeze({ id: 'crackers',    name: 'Crackers',           price: 0.25, category: 'snacks', art: 'emoji', emoji: '🧀', tagline: 'Crispy, salty & snack-ready!', callout: 'CRUNCH!! 🧀', bg: '#FEF3C7', show: true, soldOut: false })
+        ]);
+    </script>
+
+    <!-- Fun Display & Body Fonts with crisp fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. CSS VARIABLES & RESET (Vibrant Pop-Art / Arcade Aesthetic)
+           ========================================================================== */
+        :root {
+            --bg-cream: #FFFDF5;
+            --bg-dots: #FFE8A3;
+            --ink: #18181B;
+            --yellow: #FFD60A;
+            --pink: #FF4D8D;
+            --cyan: #00E5FF;
+            --venmo-blue: #38BDF8;
+            --paypal-gold: #FACC15;
+            --lime: #39FF14;
+            --purple: #9D4EDD;
+            --orange: #FF7B00;
+            --red: #EF4444;
+            --white: #FFFFFF;
+            --border-w: 3px;
+            --shadow-hard: 5px 5px 0px var(--ink);
+            --shadow-hover: 8px 8px 0px var(--ink);
+            --shadow-active: 2px 2px 0px var(--ink);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-pill: 999px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-cream);
+            background-image: radial-gradient(var(--bg-dots) 2.5px, transparent 2.5px);
+            background-size: 24px 24px;
+            color: var(--ink);
+            min-height: 100vh;
+            padding-bottom: 135px;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* ==========================================================================
+           2. TOP MARQUEE & CLEAN HERO HEADER
+           ========================================================================== */
+        .top-marquee {
+            background: var(--ink);
+            color: var(--yellow);
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            padding: 6px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border-bottom: var(--border-w) solid var(--ink);
+        }
+
+        .marquee-track {
+            display: inline-block;
+            animation: marqueeScroll 22s linear infinite;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        header {
+            max-width: 960px;
+            margin: 20px auto 10px;
+            padding: 0 16px;
+        }
+
+        .hero-box {
+            background: var(--yellow);
+            border: var(--border-w) solid var(--ink);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-hard);
+            padding: 20px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            position: relative;
+        }
+
+        .hero-title-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .hero-badge {
+            background: var(--pink);
+            color: var(--white);
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: 3px 3px 0px var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transform: rotate(-6deg);
+            animation: badgeWobble 3s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes badgeWobble {
+            0%, 100% { transform: rotate(-6deg) scale(1); }
+            50% { transform: rotate(6deg) scale(1.06); }
+        }
+
+        .hero-title {
+            font-size: clamp(1.65rem, 4vw, 2.4rem);
+            font-weight: 700;
+            line-height: 1.05;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-top: 4px;
+            color: #333;
+        }
+
+        .stash-pill {
+            background: var(--cyan);
+            border: var(--border-w) solid var(--ink);
+            border-radius: var(--radius-pill);
+            padding: 8px 18px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            box-shadow: 3px 3px 0px var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ==========================================================================
+           3. MAIN MENU LAYOUT & CATEGORY HEADERS
+           ========================================================================== */
+        main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 8px 16px 32px;
+        }
+
+        .category-section {
+            margin-top: 24px;
+        }
+
+        .category-header {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--white);
+            border: var(--border-w) solid var(--ink);
+            border-radius: var(--radius-pill);
+            padding: 8px 20px;
+            box-shadow: 4px 4px 0px var(--ink);
+            margin-bottom: 18px;
+        }
+
+        .category-header.drinks-tag { background: var(--cyan); color: var(--ink); }
+        .category-header.snacks-tag { background: var(--pink); color: var(--white); }
+        .category-header.yellow-tag { background: var(--yellow); color: var(--ink); }
+        .category-header.lime-tag   { background: var(--lime); color: var(--ink); }
+        .category-header.purple-tag { background: var(--purple); color: var(--white); }
+        .category-header.orange-tag { background: var(--orange); color: var(--white); }
+
+        .category-header h2 {
+            font-size: 1.4rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+            gap: 20px;
+        }
+
+        /* ==========================================================================
+           4. PLAYFUL MENU CARDS, SOLD-OUT STAMP & AUTOMATIC EMOJI BOUNCE STAGE
+           ========================================================================== */
+        .menu-card {
+            background: var(--white);
+            border: var(--border-w) solid var(--ink);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-hard);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, background-color 0.2s ease;
+        }
+
+        .menu-card:hover:not(.is-sold-out) {
+            transform: translate(-3px, -4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .menu-card:active:not(.is-sold-out) {
+            transform: translate(2px, 2px);
+            box-shadow: var(--shadow-active);
+        }
+
+        .menu-card.selected {
+            background: #FFF7D6;
+            border-color: var(--ink);
+        }
+
+        .menu-card.is-sold-out {
+            background: #F4F4F5;
+            cursor: not-allowed;
+            opacity: 0.78;
+        }
+
+        .menu-card.is-sold-out .icon-stage {
+            filter: grayscale(0.45);
+        }
+
+        .sold-out-stamp {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--red);
+            color: var(--white);
+            border: 2.5px solid var(--ink);
+            border-radius: 10px;
+            padding: 3px 10px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transform: rotate(8deg);
+            box-shadow: 3px 3px 0px var(--ink);
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .icon-stage {
+            width: 82px;
+            height: 82px;
+            border-radius: 18px;
+            border: var(--border-w) solid var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            flex-shrink: 0;
+            overflow: visible;
+            box-shadow: 3px 3px 0px var(--ink);
+        }
+
+        .icon-stage svg {
+            width: 68px;
+            height: 68px;
+            overflow: visible;
+        }
+
+        .emoji-stage-wrap {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .emoji-bounce-actor {
+            font-size: 2.65rem;
+            line-height: 1;
+            display: inline-block;
+            filter: drop-shadow(0 2px 0 rgba(24, 24, 27, 0.2));
+            transform-origin: center bottom;
+        }
+
+        .emoji-spark {
+            position: absolute;
+            font-size: 0.95rem;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .emoji-spark.es1 { top: -6px; left: -4px; }
+        .emoji-spark.es2 { top: -8px; right: -6px; }
+        .emoji-spark.es3 { bottom: -4px; right: -5px; }
+
+        .menu-card:not(.is-sold-out):hover .emoji-bounce-actor,
+        .menu-card.is-acting .emoji-bounce-actor {
+            animation: arcadeEmojiBounce 0.5s infinite cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .menu-card:not(.is-sold-out):hover .emoji-spark,
+        .menu-card.is-acting .emoji-spark {
+            animation: emojiSparkBurst 0.6s infinite alternate ease-out;
+        }
+        .menu-card:hover .emoji-spark.es2, .menu-card.is-acting .emoji-spark.es2 { animation-delay: 0.15s; }
+        .menu-card:hover .emoji-spark.es3, .menu-card.is-acting .emoji-spark.es3 { animation-delay: 0.3s; }
+
+        @keyframes arcadeEmojiBounce {
+            0%, 100% { transform: translateY(0) scale(1.08, 0.92) rotate(-6deg); }
+            50% { transform: translateY(-10px) scale(0.94, 1.12) rotate(8deg); }
+        }
+
+        @keyframes emojiSparkBurst {
+            0% { opacity: 0.15; transform: scale(0.6) rotate(0deg); }
+            100% { opacity: 1; transform: scale(1.25) rotate(25deg); }
+        }
+
+        .item-info {
+            flex-grow: 1;
+        }
+
+        .item-name {
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 4px;
+        }
+
+        .item-tagline {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #52525B;
+            margin-bottom: 8px;
+        }
+
+        .price-badge {
+            display: inline-block;
+            background: var(--yellow);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            padding: 3px 10px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 2px 2px 0px var(--ink);
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 12px;
+            border-top: 2px dashed #D4D4D8;
+        }
+
+        .tap-hint {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #71717A;
+        }
+
+        .stepper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-step {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            border: var(--border-w) solid var(--ink);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 2px 2px 0px var(--ink);
+            transition: transform 0.1s ease;
+        }
+
+        .btn-step:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px var(--ink);
+        }
+
+        .btn-step:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-minus {
+            background: #FFE4E6;
+            color: var(--ink);
+        }
+
+        .btn-plus {
+            background: var(--lime);
+            color: var(--ink);
+        }
+
+        .qty-pill {
+            min-width: 32px;
+            text-align: center;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: var(--white);
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            padding: 2px 6px;
+        }
+
+        /* ==========================================================================
+           5. ALL 10 HILARIOUS ITEM ANIMATIONS (Hover + .is-acting Click Burst)
+           ========================================================================== */
+        .rb-wing-l, .rb-wing-r {
+            opacity: 0;
+            transform-origin: center;
+            transition: opacity 0.15s ease;
+        }
+        .art-red-bull:not(.is-sold-out):hover .rb-wing-l,
+        .art-red-bull.is-acting .rb-wing-l {
+            opacity: 1;
+            animation: flapLeft 0.18s infinite alternate ease-in-out;
+        }
+        .art-red-bull:not(.is-sold-out):hover .rb-wing-r,
+        .art-red-bull.is-acting .rb-wing-r {
+            opacity: 1;
+            animation: flapRight 0.18s infinite alternate ease-in-out;
+        }
+        .art-red-bull:not(.is-sold-out):hover .rb-can,
+        .art-red-bull.is-acting .rb-can {
+            animation: caffeinatedZoom 0.35s infinite ease-in-out;
+        }
+        @keyframes flapLeft {
+            0% { transform: rotate(-15deg) scaleX(0.85); }
+            100% { transform: rotate(25deg) scaleX(1.15); }
+        }
+        @keyframes flapRight {
+            0% { transform: rotate(15deg) scaleX(0.85); }
+            100% { transform: rotate(-25deg) scaleX(1.15); }
+        }
+        @keyframes caffeinatedZoom {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-2px, -5px) rotate(-4deg); }
+            50% { transform: translate(2px, -7px) rotate(4deg); }
+            75% { transform: translate(-1px, -3px) rotate(-2deg); }
+        }
+
+        .monster-eyes {
+            opacity: 0.35;
+            transition: opacity 0.15s;
+        }
+        .monster-claws {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+        .art-monster:not(.is-sold-out):hover .monster-eyes,
+        .art-monster.is-acting .monster-eyes {
+            opacity: 1;
+            filter: drop-shadow(0 0 5px #39FF14);
+        }
+        .art-monster:not(.is-sold-out):hover .monster-can,
+        .art-monster.is-acting .monster-can {
+            animation: beastRoar 0.3s infinite linear;
+        }
+        .art-monster.is-acting .monster-claws {
+            animation: clawSlash 0.55s ease-out forwards;
+        }
+        @keyframes beastRoar {
+            0%, 100% { transform: translate(0, 0) scale(1.05); }
+            20% { transform: translate(-3px, 2px) rotate(-5deg) scale(1.08); }
+            40% { transform: translate(3px, -2px) rotate(5deg) scale(1.08); }
+            60% { transform: translate(-3px, -1px) rotate(-4deg) scale(1.08); }
+            80% { transform: translate(3px, 2px) rotate(4deg) scale(1.08); }
+        }
+        @keyframes clawSlash {
+            0% { opacity: 1; transform: scale(0.6) rotate(-10deg); }
+            60% { opacity: 1; transform: scale(1.15) rotate(0deg); }
+            100% { opacity: 0; transform: scale(1.3) rotate(5deg); }
+        }
+
+        .coke-bubble { opacity: 0; }
+        .art-cokes:not(.is-sold-out):hover .coke-can,
+        .art-cokes.is-acting .coke-can {
+            animation: fizzShake 0.25s infinite ease-in-out;
+        }
+        .art-cokes:not(.is-sold-out):hover .coke-bubble,
+        .art-cokes.is-acting .coke-bubble {
+            animation: bubbleRise 0.75s infinite ease-out;
+        }
+        .art-cokes:hover .b2, .art-cokes.is-acting .b2 { animation-delay: 0.2s; }
+        .art-cokes:hover .b3, .art-cokes.is-acting .b3 { animation-delay: 0.4s; }
+        .art-cokes.is-acting .coke-cap {
+            animation: popTop 0.55s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+        }
+        @keyframes fizzShake {
+            0%, 100% { transform: rotate(-3deg) translateY(0); }
+            50% { transform: rotate(3deg) translateY(-2px); }
+        }
+        @keyframes bubbleRise {
+            0% { opacity: 1; transform: translateY(0) scale(0.6); }
+            100% { opacity: 0; transform: translateY(-26px) scale(1.3); }
+        }
+        @keyframes popTop {
+            0% { transform: translateY(0) rotate(0deg); }
+            45% { transform: translateY(-16px) rotate(-25deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        .water-drop { opacity: 0; }
+        .art-water:not(.is-sold-out):hover .water-bottle,
+        .art-water.is-acting .water-bottle {
+            animation: waveWobble 0.6s infinite ease-in-out;
+            transform-origin: bottom center;
+        }
+        .art-water:not(.is-sold-out):hover .water-drop,
+        .art-water.is-acting .water-drop {
+            animation: splashDrop 0.65s infinite ease-out;
+        }
+        .art-water:hover .wd2, .art-water.is-acting .wd2 { animation-delay: 0.22s; }
+        @keyframes waveWobble {
+            0%, 100% { transform: rotate(0deg) scaleY(1); }
+            25% { transform: rotate(-10deg) scaleY(0.94); }
+            50% { transform: rotate(10deg) scaleY(1.06); }
+            75% { transform: rotate(-6deg) scaleY(0.97); }
+        }
+        @keyframes splashDrop {
+            0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+            50% { opacity: 1; transform: translate(var(--dx, -10px), -18px) scale(1.1); }
+            100% { opacity: 0; transform: translate(var(--dx2, -16px), 4px) scale(0.6); }
+        }
+
+        .gum-bubble {
+            transform-origin: 42px 26px;
+            transform: scale(0.2);
+            opacity: 0;
+        }
+        .gum-pop-burst {
+            opacity: 0;
+            transform-origin: 42px 26px;
+        }
+        .art-gum:not(.is-sold-out):hover .gum-bubble {
+            opacity: 0.9;
+            animation: inflateHover 0.9s infinite alternate ease-in-out;
+        }
+        .art-gum.is-acting .gum-bubble {
+            animation: bubbleInflateAndPop 0.65s forwards ease-out;
+        }
+        .art-gum.is-acting .gum-pop-burst {
+            animation: popStarBurst 0.65s forwards ease-out;
+        }
+        @keyframes inflateHover {
+            0% { transform: scale(0.35); }
+            100% { transform: scale(1.05); }
+        }
+        @keyframes bubbleInflateAndPop {
+            0% { opacity: 0.95; transform: scale(0.3); }
+            65% { opacity: 0.95; transform: scale(1.45); }
+            75% { opacity: 0; transform: scale(1.65); }
+            100% { opacity: 0; transform: scale(0.2); }
+        }
+        @keyframes popStarBurst {
+            0%, 65% { opacity: 0; transform: scale(0.4); }
+            75% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0; transform: scale(1.5); }
+        }
+
+        .jerky-arm-l { transform-origin: 18px 34px; }
+        .jerky-arm-r { transform-origin: 46px 34px; }
+        .art-beef-jerky:not(.is-sold-out):hover .jerky-body,
+        .art-beef-jerky.is-acting .jerky-body {
+            animation: toughWiggle 0.45s infinite ease-in-out;
+        }
+        .art-beef-jerky:not(.is-sold-out):hover .jerky-arm-l,
+        .art-beef-jerky.is-acting .jerky-arm-l {
+            animation: flexLeftArm 0.45s infinite alternate ease-in-out;
+        }
+        .art-beef-jerky:not(.is-sold-out):hover .jerky-arm-r,
+        .art-beef-jerky.is-acting .jerky-arm-r {
+            animation: flexRightArm 0.45s infinite alternate ease-in-out;
+        }
+        @keyframes toughWiggle {
+            0%, 100% { transform: rotate(-4deg) scale(1.03); }
+            50% { transform: rotate(4deg) scale(1.06); }
+        }
+        @keyframes flexLeftArm {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-28deg) scale(1.15); }
+        }
+        @keyframes flexRightArm {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(28deg) scale(1.15); }
+        }
+
+        .flying-chip {
+            opacity: 0;
+            transform-origin: center;
+        }
+        .art-chips:not(.is-sold-out):hover .chips-bag,
+        .art-chips.is-acting .chips-bag {
+            animation: bagCrinkle 0.25s infinite ease-in-out;
+            transform-origin: center;
+        }
+        .art-chips:not(.is-sold-out):hover .flying-chip,
+        .art-chips.is-acting .flying-chip {
+            animation: launchChip 0.7s infinite ease-out;
+        }
+        @keyframes bagCrinkle {
+            0%, 100% { transform: scale(1.06, 0.94) rotate(-3deg); }
+            50% { transform: scale(0.94, 1.08) rotate(3deg); }
+        }
+        @keyframes launchChip {
+            0% { opacity: 1; transform: translate(0, 4px) rotate(0deg) scale(0.6); }
+            50% { opacity: 1; transform: translate(12px, -24px) rotate(180deg) scale(1.15); }
+            100% { opacity: 0; transform: translate(24px, -10px) rotate(360deg) scale(0.8); }
+        }
+
+        .cookie-bite-mask {
+            opacity: 0;
+            transition: opacity 0.1s;
+        }
+        .cookie-crumb { opacity: 0; }
+        .art-cookies:not(.is-sold-out):hover .cookie-whole,
+        .art-cookies.is-acting .cookie-whole {
+            animation: chompBounce 0.4s ease-in-out;
+        }
+        .art-cookies:not(.is-sold-out):hover .cookie-bite-mask,
+        .art-cookies.is-acting .cookie-bite-mask {
+            opacity: 1;
+        }
+        .art-cookies:not(.is-sold-out):hover .cookie-crumb,
+        .art-cookies.is-acting .cookie-crumb {
+            animation: scatterCrumbs 0.65s infinite ease-out;
+        }
+        .art-cookies:hover .cc2, .art-cookies.is-acting .cc2 { animation-delay: 0.15s; }
+        .art-cookies:hover .cc3, .art-cookies.is-acting .cc3 { animation-delay: 0.3s; }
+        @keyframes chompBounce {
+            0%, 100% { transform: scale(1); }
+            40% { transform: scale(0.86) rotate(-8deg); }
+            75% { transform: scale(1.08) rotate(4deg); }
+        }
+        @keyframes scatterCrumbs {
+            0% { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--cx, 16px), var(--cy, 14px)) scale(0.5); }
+        }
+
+        .candy-wrapper {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .candy-sparkle { opacity: 0; }
+        .art-candy-bars:not(.is-sold-out):hover .candy-group,
+        .art-candy-bars.is-acting .candy-group {
+            animation: happyCandyDance 0.5s infinite ease-in-out;
+        }
+        .art-candy-bars:not(.is-sold-out):hover .candy-wrapper,
+        .art-candy-bars.is-acting .candy-wrapper {
+            transform: translateY(10px) scaleY(0.85);
+        }
+        .art-candy-bars:not(.is-sold-out):hover .candy-sparkle,
+        .art-candy-bars.is-acting .candy-sparkle {
+            animation: sparkleTwinkle 0.6s infinite alternate ease-in-out;
+        }
+        @keyframes happyCandyDance {
+            0%, 100% { transform: rotate(-6deg) translateY(0); }
+            50% { transform: rotate(6deg) translateY(-5px); }
+        }
+        @keyframes sparkleTwinkle {
+            0% { opacity: 0.2; transform: scale(0.6) rotate(0deg); }
+            100% { opacity: 1; transform: scale(1.25) rotate(45deg); }
+        }
+
+        .rk-comic-burst {
+            opacity: 0;
+            transform-origin: center;
+        }
+        .art-rice-krispy:not(.is-sold-out):hover .rk-treat,
+        .art-rice-krispy.is-acting .rk-treat {
+            animation: krispyJump 0.45s infinite ease-in-out;
+        }
+        .art-rice-krispy:not(.is-sold-out):hover .rk-comic-burst,
+        .art-rice-krispy.is-acting .rk-comic-burst {
+            animation: comicPopText 0.65s infinite ease-out;
+        }
+        @keyframes krispyJump {
+            0%, 100% { transform: translateY(0) scale(1.04, 0.96); }
+            50% { transform: translateY(-9px) scale(0.95, 1.07) rotate(4deg); }
+        }
+        @keyframes comicPopText {
+            0% { opacity: 0; transform: scale(0.5) translateY(4px); }
+            40% { opacity: 1; transform: scale(1.12) translateY(-4px); }
+            100% { opacity: 0; transform: scale(1.2) translateY(-10px); }
+        }
+
+        /* ==========================================================================
+           6. FLOATING CALLOUT TEXT ON CLICK ("WINGS!!", "POP!", "CRUNCH!")
+           ========================================================================== */
+        .floating-callout {
+            position: fixed;
+            pointer-events: none;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--ink);
+            background: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: 12px;
+            padding: 3px 10px;
+            box-shadow: 3px 3px 0px var(--ink);
+            z-index: 999;
+            animation: floatUpAndFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes floatUpAndFade {
+            0% { opacity: 1; transform: translate(-50%, 0) scale(0.7) rotate(-6deg); }
+            50% { opacity: 1; transform: translate(-50%, -32px) scale(1.1) rotate(4deg); }
+            100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95) rotate(-2deg); }
+        }
+
+        /* ==========================================================================
+           7. STICKY BOTTOM "SNACK STASH" BAR
+           ========================================================================== */
+        .stash-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border-top: var(--border-w) solid var(--ink);
+            box-shadow: 0 -6px 0px rgba(24, 24, 27, 0.08);
+            z-index: 50;
+            padding: 12px 16px;
+        }
+
+        .stash-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .total-readout {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .total-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #52525B;
+        }
+
+        .total-amount-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .total-amount {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(1.6rem, 4vw, 2.1rem);
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1;
+        }
+
+        .total-count-sub {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #52525B;
+        }
+
+        .stash-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-action {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 12px 18px;
+            border-radius: 14px;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: 3px 3px 0px var(--ink);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--ink);
+            transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.1s ease;
+        }
+
+        .btn-action:hover:not(:disabled) {
+            transform: translate(-1px, -2px);
+            box-shadow: 4px 5px 0px var(--ink);
+        }
+
+        .btn-action:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--ink);
+        }
+
+        .btn-action:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-clear {
+            background: #F4F4F5;
+            color: var(--ink);
+        }
+
+        .btn-checkout {
+            background: var(--lime);
+            color: var(--ink);
+            font-size: 1.05rem;
+        }
+
+        /* ==========================================================================
+           8. OFFICIAL SNACK TICKET CHECKOUT MODAL & MULTI-PAY BUTTONS
+           ========================================================================== */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 130;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(24, 24, 27, 0.68);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .receipt-modal {
+            background: var(--white);
+            border: var(--border-w) solid var(--ink);
+            border-radius: 24px;
+            box-shadow: 8px 8px 0px var(--ink);
+            max-width: 455px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 24px 22px;
+            position: relative;
+            animation: modalPopIn 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @keyframes modalPopIn {
+            0% { opacity: 0; transform: scale(0.84) translateY(18px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-close-x {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            border: var(--border-w) solid var(--ink);
+            background: #FFE4E6;
+            color: var(--ink);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 2px 2px 0px var(--ink);
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+
+        .modal-close-x:hover {
+            background: var(--pink);
+            color: var(--white);
+        }
+
+        .modal-close-x:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px var(--ink);
+        }
+
+        .receipt-header {
+            text-align: center;
+            border-bottom: 3px dashed var(--ink);
+            padding: 0 32px 14px;
+            margin-bottom: 16px;
+        }
+
+        .receipt-header h3 {
+            font-size: 1.6rem;
+            text-transform: uppercase;
+            line-height: 1.15;
+        }
+
+        .receipt-items {
+            list-style: none;
+            max-height: 195px;
+            overflow-y: auto;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 0.98rem;
+            background: #FAFAFA;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 2px solid #E4E4E7;
+        }
+
+        .receipt-total-box {
+            background: var(--yellow);
+            border: var(--border-w) solid var(--ink);
+            border-radius: 14px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            box-shadow: 3px 3px 0px var(--ink);
+        }
+
+        .checkout-primary-slot {
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pay-methods-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-pay-provider {
+            width: 100%;
+            font-size: 1.08rem;
+            padding: 13px 16px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .btn-pay-cashapp { background: var(--lime); color: var(--ink); }
+        .btn-pay-venmo   { background: var(--venmo-blue); color: var(--ink); }
+        .btn-pay-paypal  { background: var(--paypal-gold); color: var(--ink); }
+
+        .payment-clipboard-toast {
+            background: #DCFCE7;
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 8px 12px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--ink);
+            box-shadow: 2px 2px 0px var(--ink);
+        }
+
+        .scan-info-pill {
+            background: #FFFBEB;
+            border: 2.5px solid var(--ink);
+            border-radius: 14px;
+            padding: 11px 14px;
+            text-align: center;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--ink);
+            box-shadow: 2px 2px 0px var(--ink);
+            line-height: 1.35;
+        }
+
+        .modal-footer-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .modal-footer-btns .btn-action {
+            width: 100%;
+            padding: 11px 12px;
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           9. HIDDEN OWNER STUDIO (?setup or #setup ONLY — Invisible to Customers)
+           ========================================================================== */
+        .owner-preview-pill {
+            position: fixed;
+            top: 44px;
+            right: 16px;
+            z-index: 95;
+            background: var(--pink);
+            color: var(--white);
+            border: var(--border-w) solid var(--ink);
+            border-radius: var(--radius-pill);
+            padding: 8px 16px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 4px 4px 0px var(--ink);
+            cursor: pointer;
+        }
+
+        .owner-studio-wrap {
+            max-width: 980px;
+            margin: 18px auto 60px;
+            padding: 0 16px;
+        }
+
+        .studio-topbar {
+            background: var(--ink);
+            color: var(--white);
+            border: var(--border-w) solid var(--ink);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-hard);
+            padding: 18px 22px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .studio-topbar h2 {
+            font-size: 1.55rem;
+            color: var(--yellow);
+            text-transform: uppercase;
+        }
+
+        .studio-topbar p {
+            font-size: 0.88rem;
+            color: #E4E4E7;
+            margin-top: 2px;
+        }
+
+        .studio-top-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .studio-card {
+            background: var(--white);
+            border: var(--border-w) solid var(--ink);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-hard);
+            padding: 22px;
+            margin-bottom: 24px;
+        }
+
+        .studio-card-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 3px dashed #E4E4E7;
+        }
+
+        .studio-step-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--yellow);
+            border: 2.5px solid var(--ink);
+            border-radius: var(--radius-pill);
+            padding: 5px 14px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 1.08rem;
+            box-shadow: 2px 2px 0px var(--ink);
+        }
+
+        .studio-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+        }
+
+        .studio-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .studio-field label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #3F3F46;
+        }
+
+        .studio-input, .studio-select {
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 9px 12px;
+            border: 2.5px solid var(--ink);
+            border-radius: 11px;
+            background: #FAFAFA;
+            color: var(--ink);
+            outline: none;
+        }
+
+        .studio-input:focus, .studio-select:focus {
+            background: #FFFBEB;
+            box-shadow: 3px 3px 0px var(--ink);
+        }
+
+        .cat-editor-list, .item-editor-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cat-editor-row {
+            display: grid;
+            grid-template-columns: 74px 1fr 170px auto;
+            gap: 10px;
+            align-items: center;
+            background: #FAFAFA;
+            border: 2px solid var(--ink);
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+
+        .item-editor-card {
+            background: #FAFAFA;
+            border: 2.5px solid var(--ink);
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: 3px 3px 0px var(--ink);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .item-editor-top {
+            display: grid;
+            grid-template-columns: 66px 1.3fr 105px 1fr auto;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .mini-stage-preview {
+            width: 62px;
+            height: 62px;
+            border-radius: 14px;
+            border: 2.5px solid var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 2px 2px 0px var(--ink);
+            overflow: hidden;
+        }
+
+        .mini-stage-preview svg {
+            width: 48px;
+            height: 48px;
+        }
+
+        .mini-stage-preview .emoji-bounce-actor {
+            font-size: 2rem;
+        }
+
+        .item-editor-bottom {
+            display: grid;
+            grid-template-columns: 1.2fr 78px 64px 1.2fr 1fr auto;
+            gap: 10px;
+            align-items: end;
+        }
+
+        .item-toggles {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-bottom: 6px;
+        }
+
+        .toggle-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .toggle-chip input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        .mini-icon-btns {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-mini {
+            border: 2px solid var(--ink);
+            border-radius: 9px;
+            background: var(--white);
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 6px 10px;
+            cursor: pointer;
+            box-shadow: 2px 2px 0px var(--ink);
+        }
+
+        .btn-mini:active {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0px var(--ink);
+        }
+
+        .btn-mini-danger {
+            background: #FFE4E6;
+        }
+
+        .qr-generator-layout {
+            display: grid;
+            grid-template-columns: 1.25fr 0.95fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .qr-preview-panel {
+            background: #FFFDF5;
+            border: var(--border-w) solid var(--ink);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 4px 4px 0px var(--ink);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+        }
+
+        #owner-qr-canvas {
+            width: 230px;
+            height: 230px;
+            max-width: 100%;
+            border: 3px solid var(--ink);
+            border-radius: 14px;
+            background: var(--white);
+            box-shadow: 3px 3px 0px var(--ink);
+            image-rendering: pixelated;
+        }
+
+        .handle-status-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .status-pill {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: var(--radius-pill);
+            border: 2px solid var(--ink);
+        }
+
+        .studio-notice {
+            background: #EFF6FF;
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .studio-warn {
+            background: #FEF2F2;
+            color: #991B1B;
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 9px 12px;
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 820px) {
+            .item-editor-top {
+                grid-template-columns: 62px 1fr 100px;
+            }
+            .item-editor-bottom {
+                grid-template-columns: 1fr 1fr;
+            }
+            .cat-editor-row {
+                grid-template-columns: 64px 1fr;
+            }
+            .qr-generator-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .btn-action {
+                padding: 10px 14px;
+                font-size: 0.92rem;
+            }
+            .icon-stage {
+                width: 72px;
+                height: 72px;
+            }
+            .icon-stage svg {
+                width: 60px;
+                height: 60px;
+            }
+            .receipt-modal {
+                padding: 20px 16px;
+            }
+            .modal-footer-btns {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Celebratory Confetti Overlay -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Floating Return Pill Shown Only When Owner Previews Storefront from ?setup -->
+    <button type="button" id="btn-return-studio" class="owner-preview-pill" hidden>
+        🛠️ Back to Owner Studio
+    </button>
+
+    <!-- Top Scrolling Arcade Banner -->
+    <div class="top-marquee" aria-hidden="true">
+        <div id="marquee-track" class="marquee-track"></div>
+    </div>
+
+    <!-- Clean Hero Header (Zero Handles or Admin Controls Exposed to Customers) -->
+    <header id="storefront-header">
+        <div class="hero-box">
+            <div class="hero-title-group">
+                <div class="hero-badge" aria-hidden="true">🕹️</div>
+                <div>
+                    <h1 id="hero-title-text" class="hero-title">Mega Snack Shack</h1>
+                    <p id="hero-subtitle-text" class="hero-subtitle">Hover or tap any item to see it go wild!</p>
+                </div>
+            </div>
+
+            <div class="stash-pill">
+                <span>🎒 Snack Stash:</span>
+                <span id="header-badge-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dynamic Category Sections Container -->
+    <main id="menu-sections-root"></main>
+
+    <!-- Hidden Owner Studio Container (Rendered ONLY when visiting ?setup or #setup) -->
+    <section id="owner-studio-root" class="owner-studio-wrap" hidden></section>
+
+    <!-- Sticky Bottom Snack Stash Calculator Bar -->
+    <footer id="storefront-footer" class="stash-bar">
+        <div class="stash-inner">
+            <div class="total-readout">
+                <span class="total-label">Your Snack Stash Total</span>
+                <div class="total-amount-row">
+                    <span id="stash-total" class="total-amount">$0.00</span>
+                    <span id="stash-count-label" class="total-count-sub">(0 items)</span>
+                </div>
+            </div>
+
+            <div class="stash-buttons">
+                <button id="btn-clear" type="button" class="btn-action btn-clear" disabled>
+                    🗑️ Clear
+                </button>
+                <button id="btn-checkout" type="button" class="btn-action btn-checkout" disabled>
+                    🎉 Ready to Pay
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Official Snack Ticket Checkout Modal -->
+    <div id="checkout-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="receipt-modal">
+            <button type="button" id="btn-close-modal" class="modal-close-x" aria-label="Close ticket and edit items">&times;</button>
+
+            <div class="receipt-header">
+                <div style="font-size: 2.2rem; margin-bottom: 4px;">🧾✨</div>
+                <h3 id="modal-title">Official Snack Ticket</h3>
+                <p style="font-size: 0.85rem; font-weight: 700; color: #52525B;">Review your goodies &amp; choose how to pay!</p>
+            </div>
+
+            <ul id="receipt-list" class="receipt-items"></ul>
+
+            <div class="receipt-total-box">
+                <span>TOTAL DUE</span>
+                <span id="receipt-total-val">$0.00</span>
+            </div>
+
+            <!-- Primary Checkout Slot: Pure <button> elements prevent URL previews on hover/long-press -->
+            <div class="checkout-primary-slot">
+                <div id="pay-methods-stack" class="pay-methods-stack" hidden>
+                    <button type="button" id="btn-pay-cashapp" class="btn-action btn-pay-provider btn-pay-cashapp" hidden>
+                        💚 Pay $0.00 on Cash App
+                    </button>
+                    <button type="button" id="btn-pay-venmo" class="btn-action btn-pay-provider btn-pay-venmo" hidden>
+                        💙 Pay $0.00 on Venmo
+                    </button>
+                    <button type="button" id="btn-pay-paypal" class="btn-action btn-pay-provider btn-pay-paypal" hidden>
+                        💛 Pay $0.00 on PayPal
+                    </button>
+                </div>
+
+                <div id="payment-clipboard-toast" class="payment-clipboard-toast" hidden></div>
+
+                <div id="scan-qr-info-pill" class="scan-info-pill" hidden>
+                    📷 Scan the stand's QR code to enable instant Cash App, Venmo, or PayPal checkout
+                </div>
+            </div>
+
+            <div class="modal-footer-btns">
+                <button type="button" id="btn-copy-receipt" class="btn-action" style="background: var(--cyan);">
+                    📋 Copy List
+                </button>
+                <button type="button" id="btn-new-order" class="btn-action" style="background: var(--yellow);">
+                    ✅ New Order
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           PRIVATE APPLICATION IIFE
+           - Captures pristine HTML snapshot before DOM paint so Owner Studio can
+             export clean updated index.html files offline or on GitHub Pages.
+           - Keeps Cash App, Venmo, and PayPal handles strictly inside private
+             lexical closure (`hiddenHandles`), never exposed on `window` or DOM.
+           ========================================================================== */
+        (() => {
+            'use strict';
+
+            // Capture pristine HTML before any dynamic rendering mutates the DOM
+            const PRISTINE_HTML_SNAPSHOT = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+            // Enforce deep immutability on global config variables
+            Object.freeze(STAND_CONFIG);
+            Object.freeze(CATEGORY_VARIABLES);
+            CATEGORY_VARIABLES.forEach(cat => Object.freeze(cat));
+            Object.freeze(MENU_VARIABLES);
+            MENU_VARIABLES.forEach(item => Object.freeze(item));
+
+            // Internal working state (cloned inside closure; editable only in ?setup Studio)
+            let storeConfig = {
+                title: STAND_CONFIG.title || 'Mega Snack Shack',
+                subtitle: STAND_CONFIG.subtitle || '',
+                marqueeText: STAND_CONFIG.marqueeText || STAND_CONFIG.marquee || ''
+            };
+            let storeCategories = CATEGORY_VARIABLES.map(c => ({ ...c }));
+            let storeMenu = MENU_VARIABLES.map(m => ({
+                ...m,
+                art: m.art || (m.emoji ? 'emoji' : m.id)
+            }));
+
+            /* ======================================================================
+               1. CUSTOM ANIMATED SVG ARTWORK LIBRARY
+               ====================================================================== */
+            const ARTWORK_OPTIONS = Object.freeze([
+                { id: 'red-bull',    label: '🚀 Energy Can (Wings)' },
+                { id: 'monster',     label: '🦖 Beast Can (Claw Slash)' },
+                { id: 'cokes',       label: '🫧 Fizzy Soda Can (Bubbles)' },
+                { id: 'water',       label: '💦 Water Bottle (Splash)' },
+                { id: 'gum',         label: '🍬 Bubble Gum (Inflate & Pop)' },
+                { id: 'beef-jerky',  label: '💪 Beef Jerky (Flex Arms)' },
+                { id: 'chips',       label: '🥔 Chips Bag (Flying Chip)' },
+                { id: 'cookies',     label: '🍪 Cookie (Giant Bite)' },
+                { id: 'candy-bars',  label: '🍫 Candy Bar (Unwrap Dance)' },
+                { id: 'rice-krispy', label: '💥 Krispy Treat (Snap! Pop!)' },
+                { id: 'emoji',       label: '✨ Custom Bouncy Emoji' }
+            ]);
+
+            const ARTWORK_LIBRARY = Object.freeze({
+                'red-bull': `
+                    <svg viewBox="0 0 64 64">
+                        <path class="rb-wing-l" d="M22 28 C8 16, 2 22, 6 30 C2 33, 8 38, 22 36 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path class="rb-wing-r" d="M42 28 C56 16, 62 22, 58 30 C62 33, 56 38, 42 36 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round"/>
+                        <g class="rb-can">
+                            <rect x="22" y="12" width="20" height="40" rx="4" fill="#2563EB" stroke="#18181B" stroke-width="2.8"/>
+                            <polygon points="22,18 42,28 42,44 22,34" fill="#E5E7EB"/>
+                            <circle cx="32" cy="31" r="5" fill="#FACC15" stroke="#18181B" stroke-width="1.5"/>
+                            <path d="M26 31 L31 29 M38 31 L33 29" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+                            <rect x="24" y="9" width="16" height="3" rx="1.5" fill="#9CA3AF" stroke="#18181B" stroke-width="2"/>
+                        </g>
+                    </svg>`,
+                'monster': `
+                    <svg viewBox="0 0 64 64">
+                        <g class="monster-can">
+                            <rect x="20" y="11" width="24" height="42" rx="4" fill="#27272A" stroke="#39FF14" stroke-width="2.5"/>
+                            <path d="M26 20 L27 36 M32 18 L32 38 M38 20 L37 36" stroke="#39FF14" stroke-width="3" stroke-linecap="round"/>
+                            <g class="monster-eyes">
+                                <polygon points="24,42 30,44 25,46" fill="#39FF14"/>
+                                <polygon points="40,42 34,44 39,46" fill="#39FF14"/>
+                            </g>
+                        </g>
+                        <path class="monster-claws" d="M12 14 L52 50 M18 10 L56 44 M8 20 L46 54" stroke="#39FF14" stroke-width="3.5" stroke-linecap="round"/>
+                    </svg>`,
+                'cokes': `
+                    <svg viewBox="0 0 64 64">
+                        <circle class="coke-bubble b1" cx="25" cy="14" r="3" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
+                        <circle class="coke-bubble b2" cx="35" cy="11" r="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
+                        <circle class="coke-bubble b3" cx="41" cy="16" r="2.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
+                        <rect class="coke-cap" x="27" y="11" width="10" height="4" rx="2" fill="#D1D5DB" stroke="#18181B" stroke-width="2"/>
+                        <g class="coke-can">
+                            <rect x="19" y="15" width="26" height="38" rx="5" fill="#EF4444" stroke="#18181B" stroke-width="2.8"/>
+                            <path d="M19 32 Q32 25 45 32 Q32 39 19 32 Z" fill="#FFFFFF"/>
+                            <circle cx="27" cy="24" r="1.5" fill="#FFFFFF"/>
+                            <circle cx="38" cy="43" r="2" fill="#FFFFFF"/>
+                        </g>
+                    </svg>`,
+                'water': `
+                    <svg viewBox="0 0 64 64">
+                        <path class="water-drop" style="--dx:-12px; --dx2:-18px;" d="M18 22 C18 22, 13 28, 18 31 C23 28, 18 22, 18 22 Z" fill="#38BDF8" stroke="#18181B" stroke-width="2"/>
+                        <path class="water-drop wd2" style="--dx:12px; --dx2:18px;" d="M46 22 C46 22, 41 28, 46 31 C51 28, 46 22, 46 22 Z" fill="#38BDF8" stroke="#18181B" stroke-width="2"/>
+                        <g class="water-bottle">
+                            <rect x="27" y="8" width="10" height="5" rx="1.5" fill="#2563EB" stroke="#18181B" stroke-width="2.2"/>
+                            <path d="M25 13 L39 13 L42 21 L42 51 C42 53 40 54 38 54 L26 54 C24 54 22 53 22 51 L22 21 Z" fill="#BAE6FD" stroke="#18181B" stroke-width="2.8" stroke-linejoin="round"/>
+                            <rect x="22" y="28" width="20" height="11" fill="#0284C7" stroke="#18181B" stroke-width="2"/>
+                            <path d="M25 33 Q29 30 32 33 T39 33" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                        </g>
+                    </svg>`,
+                'gum': `
+                    <svg viewBox="0 0 64 64">
+                        <rect x="14" y="24" width="26" height="28" rx="5" fill="#EC4899" stroke="#18181B" stroke-width="2.8"/>
+                        <rect x="18" y="18" width="7" height="8" rx="1.5" fill="#F9A8D4" stroke="#18181B" stroke-width="2"/>
+                        <rect x="28" y="18" width="7" height="8" rx="1.5" fill="#F9A8D4" stroke="#18181B" stroke-width="2"/>
+                        <circle class="gum-bubble" cx="42" cy="26" r="15" fill="#FF70A6" stroke="#18181B" stroke-width="2.5"/>
+                        <g class="gum-pop-burst" stroke="#18181B" stroke-width="2.5" stroke-linecap="round">
+                            <line x1="42" y1="6" x2="42" y2="13"/>
+                            <line x1="42" y1="39" x2="42" y2="46"/>
+                            <line x1="22" y1="26" x2="29" y2="26"/>
+                            <line x1="55" y1="26" x2="62" y2="26"/>
+                            <line x1="28" y1="12" x2="33" y2="17"/>
+                            <line x1="51" y1="35" x2="56" y2="40"/>
+                        </g>
+                    </svg>`,
+                'beef-jerky': `
+                    <svg viewBox="0 0 64 64">
+                        <g class="jerky-body">
+                            <path class="jerky-arm-l" d="M20 32 C10 32, 8 22, 14 19 C17 18, 19 22, 17 25" fill="none" stroke="#18181B" stroke-width="3.5" stroke-linecap="round"/>
+                            <path class="jerky-arm-r" d="M44 32 C54 32, 56 22, 50 19 C47 18, 45 22, 47 25" fill="none" stroke="#18181B" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M22 14 C28 11, 38 12, 42 16 C45 22, 42 32, 44 42 C45 48, 39 53, 32 52 C24 53, 19 48, 21 40 C22 31, 18 21, 22 14 Z" fill="#9A3412" stroke="#18181B" stroke-width="2.8"/>
+                            <rect x="23" y="24" width="8" height="5" rx="1" fill="#18181B"/>
+                            <rect x="33" y="24" width="8" height="5" rx="1" fill="#18181B"/>
+                            <line x1="31" y1="25" x2="33" y2="25" stroke="#18181B" stroke-width="2"/>
+                            <path d="M28 36 Q33 39 37 35" fill="none" stroke="#FDBA74" stroke-width="2.2" stroke-linecap="round"/>
+                        </g>
+                    </svg>`,
+                'chips': `
+                    <svg viewBox="0 0 64 64">
+                        <ellipse class="flying-chip" cx="34" cy="18" rx="8" ry="5" fill="#FACC15" stroke="#18181B" stroke-width="2.2"/>
+                        <g class="chips-bag">
+                            <path d="M16 16 L48 16 L45 52 L19 52 Z" fill="#F59E0B" stroke="#18181B" stroke-width="2.8" stroke-linejoin="round"/>
+                            <line x1="16" y1="21" x2="48" y2="21" stroke="#18181B" stroke-width="2.2"/>
+                            <line x1="19" y1="47" x2="45" y2="47" stroke="#18181B" stroke-width="2.2"/>
+                            <circle cx="32" cy="34" r="9" fill="#EF4444" stroke="#18181B" stroke-width="2"/>
+                            <ellipse cx="32" cy="34" rx="5" ry="3" fill="#FEF08A"/>
+                        </g>
+                    </svg>`,
+                'cookies': `
+                    <svg viewBox="0 0 64 64">
+                        <g class="cookie-whole">
+                            <circle cx="32" cy="32" r="20" fill="#D97706" stroke="#18181B" stroke-width="2.8"/>
+                            <circle cx="24" cy="25" r="2.8" fill="#451A03"/>
+                            <circle cx="34" cy="22" r="2.5" fill="#451A03"/>
+                            <circle cx="23" cy="38" r="3" fill="#451A03"/>
+                            <circle cx="35" cy="40" r="2.8" fill="#451A03"/>
+                            <circle cx="30" cy="31" r="2.2" fill="#451A03"/>
+                            <g class="cookie-bite-mask">
+                                <circle cx="48" cy="24" r="8" fill="#FEF3C7"/>
+                                <circle cx="51" cy="33" r="7" fill="#FEF3C7"/>
+                                <path d="M43 18 A8 8 0 0 0 43 30 A7 7 0 0 0 45 39" fill="none" stroke="#18181B" stroke-width="2.6" stroke-linecap="round"/>
+                            </g>
+                        </g>
+                        <circle class="cookie-crumb" style="--cx:14px; --cy:-10px;" cx="46" cy="24" r="2.2" fill="#D97706" stroke="#18181B" stroke-width="1.2"/>
+                        <circle class="cookie-crumb cc2" style="--cx:18px; --cy:6px;" cx="48" cy="30" r="2.5" fill="#451A03"/>
+                        <circle class="cookie-crumb cc3" style="--cx:12px; --cy:16px;" cx="45" cy="35" r="2" fill="#D97706" stroke="#18181B" stroke-width="1.2"/>
+                    </svg>`,
+                'candy-bars': `
+                    <svg viewBox="0 0 64 64">
+                        <path class="candy-sparkle" d="M14 14 L16 19 L21 21 L16 23 L14 28 L12 23 L7 21 L12 19 Z" fill="#FACC15" stroke="#18181B" stroke-width="1.5"/>
+                        <path class="candy-sparkle" d="M50 12 L51.5 16 L55.5 17.5 L51.5 19 L50 23 L48.5 19 L44.5 17.5 L48.5 16 Z" fill="#FACC15" stroke="#18181B" stroke-width="1.5"/>
+                        <g class="candy-group">
+                            <rect x="20" y="13" width="24" height="36" rx="4" fill="#78350F" stroke="#18181B" stroke-width="2.8"/>
+                            <line x1="32" y1="13" x2="32" y2="34" stroke="#451A03" stroke-width="2.2"/>
+                            <line x1="20" y1="23" x2="44" y2="23" stroke="#451A03" stroke-width="2.2"/>
+                            <g class="candy-wrapper">
+                                <rect x="18" y="28" width="28" height="24" rx="3" fill="#9333EA" stroke="#18181B" stroke-width="2.8"/>
+                                <rect x="18" y="28" width="28" height="5" fill="#FACC15" stroke="#18181B" stroke-width="2"/>
+                            </g>
+                        </g>
+                    </svg>`,
+                'rice-krispy': `
+                    <svg viewBox="0 0 64 64">
+                        <g class="rk-comic-burst">
+                            <rect x="8" y="5" width="48" height="14" rx="7" fill="#FFD60A" stroke="#18181B" stroke-width="2"/>
+                            <text x="32" y="15" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="9.5" fill="#18181B">SNAP! POP!</text>
+                        </g>
+                        <g class="rk-treat">
+                            <rect x="16" y="23" width="32" height="28" rx="6" fill="#FDE68A" stroke="#18181B" stroke-width="2.8"/>
+                            <circle cx="24" cy="30" r="2.2" fill="#FFFBEB" stroke="#D97706" stroke-width="1"/>
+                            <circle cx="34" cy="29" r="2.5" fill="#FFFBEB" stroke="#D97706" stroke-width="1"/>
+                            <circle cx="41" cy="34" r="2" fill="#FFFBEB" stroke="#D97706" stroke-width="1"/>
+                            <circle cx="26" cy="41" r="2.5" fill="#FFFBEB" stroke="#D97706" stroke-width="1"/>
+                            <circle cx="37" cy="43" r="2.2" fill="#FFFBEB" stroke="#D97706" stroke-width="1"/>
+                            <path d="M20 23 Q25 32 30 23 Q35 30 40 23" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+                    </svg>`
+            });
+
+            /* ======================================================================
+               2. MULTI-HANDLE SANITIZATION, SALTED OBFUSCATION & URL SCRUBBING
+               ====================================================================== */
+            const SESSION_STORAGE_KEY = '__mss_ctx_v2';
+            const OBFUSCATION_KEY = 'MegaSnackShack_PopArt_POS_Key_v2';
+            let hiddenHandles = { cash: '', venmo: '', paypal: '' };
+            let isOwnerStudioActive = false;
+            let isPreviewingFromStudio = false;
+            let stash = {};
+
+            function sanitizeCashHandle(raw) {
+                if (!raw || typeof raw !== 'string') return '';
+                let cleaned = raw.trim()
+                    .replace(/^https?:\/\/(www\.)?cash\.app\/\$?/i, '')
+                    .split(/[/?#]/)[0]
+                    .replace(/^\$+/, '')
+                    .trim();
+                return /^[A-Za-z0-9_-]{1,30}$/.test(cleaned) ? cleaned : '';
+            }
+
+            function sanitizeVenmoHandle(raw) {
+                if (!raw || typeof raw !== 'string') return '';
+                let cleaned = raw.trim()
+                    .replace(/^https?:\/\/(www\.|account\.)?venmo\.com\/(u\/)?/i, '')
+                    .split(/[/?#]/)[0]
+                    .replace(/^@+/, '')
+                    .trim();
+                return /^[A-Za-z0-9_-]{1,35}$/.test(cleaned) ? cleaned : '';
+            }
+
+            function sanitizePaypalHandle(raw) {
+                if (!raw || typeof raw !== 'string') return '';
+                let cleaned = raw.trim()
+                    .replace(/^https?:\/\/(www\.)?(paypal\.me|paypal\.com\/paypalme)\//i, '')
+                    .split(/[/?#]/)[0]
+                    .replace(/^@+/, '')
+                    .trim();
+                return /^[A-Za-z0-9._-]{1,40}$/.test(cleaned) ? cleaned : '';
+            }
+
+            function hasAnyHandles(h) {
+                return Boolean(h && (h.cash || h.venmo || h.paypal));
+            }
+
+            function bytesToBase64Url(bytes) {
+                let bin = '';
+                for (let i = 0; i < bytes.length; i++) {
+                    bin += String.fromCharCode(bytes[i]);
+                }
+                return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            }
+
+            function base64UrlToBytes(token) {
+                if (!token || typeof token !== 'string') return null;
+                try {
+                    let b64 = token.trim().replace(/-/g, '+').replace(/_/g, '/');
+                    while (b64.length % 4 !== 0) b64 += '=';
+                    const bin = atob(b64);
+                    const out = new Uint8Array(bin.length);
+                    for (let i = 0; i < bin.length; i++) {
+                        out[i] = bin.charCodeAt(i);
+                    }
+                    return out;
+                } catch (_) {
+                    return null;
+                }
+            }
+
+            // Deterministic salted XOR obfuscation -> identical handles always produce the same permanent QR
+            function obfuscateHandlesToken(handlesObj) {
+                const c = sanitizeCashHandle(handlesObj.cash || '');
+                const v = sanitizeVenmoHandle(handlesObj.venmo || '');
+                const p = sanitizePaypalHandle(handlesObj.paypal || '');
+                if (!c && !v && !p) return '';
+
+                const plain = `v2|${c}|${v}|${p}`;
+                const plainBytes = new TextEncoder().encode(plain);
+
+                // 16-bit FNV-1a derived deterministic salt
+                let hash = 0x811C9DC5;
+                for (let i = 0; i < plainBytes.length; i++) {
+                    hash ^= plainBytes[i];
+                    hash = Math.imul(hash, 0x01000193) >>> 0;
+                }
+                const s0 = hash & 0xFF;
+                const s1 = (hash >>> 8) & 0xFF;
+
+                const out = new Uint8Array(plainBytes.length + 2);
+                out[0] = s0;
+                out[1] = s1;
+                for (let i = 0; i < plainBytes.length; i++) {
+                    const kByte = OBFUSCATION_KEY.charCodeAt((i + s0) % OBFUSCATION_KEY.length);
+                    const mix = (s1 + i * 37) & 0xFF;
+                    out[i + 2] = plainBytes[i] ^ kByte ^ mix;
+                }
+                return bytesToBase64Url(out);
+            }
+
+            function deobfuscateHandlesToken(token) {
+                const empty = { cash: '', venmo: '', paypal: '' };
+                if (!token || typeof token !== 'string') return empty;
+
+                const raw = base64UrlToBytes(token);
+                if (raw && raw.length >= 6) {
+                    try {
+                        const s0 = raw[0];
+                        const s1 = raw[1];
+                        const dec = new Uint8Array(raw.length - 2);
+                        for (let i = 0; i < dec.length; i++) {
+                            const kByte = OBFUSCATION_KEY.charCodeAt((i + s0) % OBFUSCATION_KEY.length);
+                            const mix = (s1 + i * 37) & 0xFF;
+                            dec[i] = raw[i + 2] ^ kByte ^ mix;
+                        }
+                        const text = new TextDecoder().decode(dec);
+                        if (text.startsWith('v2|')) {
+                            const parts = text.split('|');
+                            if (parts.length === 4) {
+                                return {
+                                    cash: sanitizeCashHandle(parts[1]),
+                                    venmo: sanitizeVenmoHandle(parts[2]),
+                                    paypal: sanitizePaypalHandle(parts[3])
+                                };
+                            }
+                        }
+                    } catch (_) { /* fall through to v1 legacy check */ }
+
+                    // Legacy v1 compatibility (plain Base64URL single Cash App handle)
+                    try {
+                        const legacyStr = new TextDecoder().decode(raw);
+                        const legacyCash = sanitizeCashHandle(legacyStr);
+                        if (legacyCash) {
+                            return { cash: legacyCash, venmo: '', paypal: '' };
+                        }
+                    } catch (_) { /* ignore */ }
+                }
+                return empty;
+            }
+
+            function extractHandlesFromParams(params) {
+                if (!params) return { cash: '', venmo: '', paypal: '' };
+                const kToken = params.get('k');
+                if (kToken) {
+                    const decoded = deobfuscateHandlesToken(kToken);
+                    if (hasAnyHandles(decoded)) return decoded;
+                }
+                return {
+                    cash: sanitizeCashHandle(params.get('cash') || params.get('cashtag') || ''),
+                    venmo: sanitizeVenmoHandle(params.get('venmo') || ''),
+                    paypal: sanitizePaypalHandle(params.get('paypal') || '')
+                };
+            }
+
+            function checkUrlForSetupTrigger() {
+                try {
+                    const sp = new URLSearchParams(window.location.search);
+                    if (sp.has('setup') || sp.has('owner')) return true;
+                } catch (_) { /* ignore */ }
+                const h = (window.location.hash || '').toLowerCase();
+                return h === '#setup' || h === '#owner' || h.startsWith('#setup&') || h.startsWith('#?setup');
+            }
+
+            function silentlyLoadAndScrubUrl() {
+                const wantsSetup = checkUrlForSetupTrigger();
+                let extracted = { cash: '', venmo: '', paypal: '' };
+                const hadQueryOrHash = Boolean(window.location.search || window.location.hash);
+
+                try {
+                    if (window.location.search) {
+                        extracted = extractHandlesFromParams(new URLSearchParams(window.location.search));
+                    }
+                } catch (_) { /* ignore */ }
+
+                if (!hasAnyHandles(extracted) && window.location.hash) {
+                    try {
+                        const rawHash = window.location.hash.replace(/^#+\??/, '');
+                        if (rawHash && rawHash.includes('=')) {
+                            extracted = extractHandlesFromParams(new URLSearchParams(rawHash));
+                        }
+                    } catch (_) { /* ignore */ }
+                }
+
+                if (hasAnyHandles(extracted)) {
+                    hiddenHandles = extracted;
+                    try {
+                        const obf = obfuscateHandlesToken(extracted);
+                        if (obf) sessionStorage.setItem(SESSION_STORAGE_KEY, obf);
+                    } catch (_) { /* ignore private browsing storage restriction */ }
+                } else {
+                    try {
+                        const saved = sessionStorage.getItem(SESSION_STORAGE_KEY);
+                        if (saved) {
+                            hiddenHandles = deobfuscateHandlesToken(saved);
+                        }
+                    } catch (_) { /* ignore */ }
+                }
+
+                if (wantsSetup) {
+                    isOwnerStudioActive = true;
+                    try {
+                        window.history.replaceState(null, document.title, window.location.pathname + '#setup');
+                    } catch (_) { /* ignore */ }
+                } else if (hasAnyHandles(extracted) || hadQueryOrHash) {
+                    try {
+                        window.history.replaceState(null, document.title, window.location.pathname);
+                    } catch (_) { /* ignore */ }
+                }
+            }
+
+            silentlyLoadAndScrubUrl();
+
+            /* ======================================================================
+               3. SELF-CONTAINED ISO/IEC 18004 QR CODE ENCODER (Offline, Zero APIs)
+               Supports Byte mode, ECC Level M (15% recovery), Versions 1..15
+               ====================================================================== */
+            const QR_ECC_M_TABLE = [
+                null,
+                [16,  10, 1, 16, 0, 0,  []],
+                [28,  16, 1, 28, 0, 0,  [6, 18]],
+                [44,  26, 1, 44, 0, 0,  [6, 22]],
+                [64,  18, 2, 32, 0, 0,  [6, 26]],
+                [86,  24, 2, 43, 0, 0,  [6, 30]],
+                [108, 16, 4, 27, 0, 0,  [6, 34]],
+                [124, 18, 4, 31, 0, 0,  [6, 22, 38]],
+                [154, 22, 2, 38, 2, 39, [6, 24, 42]],
+                [182, 22, 3, 36, 2, 37, [6, 26, 46]],
+                [216, 26, 4, 43, 1, 44, [6, 28, 50]],
+                [254, 30, 1, 50, 4, 51, [6, 30, 54]],
+                [290, 22, 6, 36, 2, 37, [6, 32, 58]],
+                [334, 22, 8, 37, 1, 38, [6, 34, 62]],
+                [365, 24, 4, 40, 5, 41, [6, 26, 46, 66]],
+                [415, 24, 5, 41, 5, 42, [6, 26, 48, 70]]
+            ];
+
+            const GF_EXP = new Uint8Array(512);
+            const GF_LOG = new Uint8Array(256);
+            (() => {
+                let x = 1;
+                for (let i = 0; i < 255; i++) {
+                    GF_EXP[i] = x;
+                    GF_LOG[x] = i;
+                    x <<= 1;
+                    if (x & 0x100) x ^= 0x11D;
+                }
+                for (let i = 255; i < 512; i++) {
+                    GF_EXP[i] = GF_EXP[i - 255];
+                }
+            })();
+
+            function gfMul(a, b) {
+                return (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+            }
+
+            function rsEncodeBlock(data, ecLen) {
+                let poly = [1];
+                for (let i = 0; i < ecLen; i++) {
+                    const nxt = new Array(poly.length + 1).fill(0);
+                    for (let j = 0; j < poly.length; j++) {
+                        nxt[j] ^= poly[j];
+                        nxt[j + 1] ^= gfMul(poly[j], GF_EXP[i]);
+                    }
+                    poly = nxt;
+                }
+                const reg = new Array(ecLen).fill(0);
+                for (let i = 0; i < data.length; i++) {
+                    const factor = data[i] ^ reg[0];
+                    reg.shift();
+                    reg.push(0);
+                    if (factor !== 0) {
+                        for (let j = 0; j < ecLen; j++) {
+                            reg[j] ^= gfMul(poly[j + 1], factor);
+                        }
+                    }
+                }
+                return reg;
+            }
+
+            function bchFormatBits(ecIndicator, maskPattern) {
+                const data = (ecIndicator << 3) | maskPattern;
+                let rem = data << 10;
+                for (let i = 4; i >= 0; i--) {
+                    if ((rem >> (i + 10)) & 1) rem ^= (0x537 << i);
+                }
+                return ((data << 10) | rem) ^ 0x5412;
+            }
+
+            function bchVersionBits(version) {
+                let rem = version << 12;
+                for (let i = 5; i >= 0; i--) {
+                    if ((rem >> (i + 12)) & 1) rem ^= (0x1F25 << i);
+                }
+                return (version << 12) | rem;
+            }
+
+            function generateQrMatrix(text) {
+                const rawBytes = new TextEncoder().encode(text);
+                const length = rawBytes.length;
+                let version = 0;
+                for (let v = 1; v < QR_ECC_M_TABLE.length; v++) {
+                    const cap = QR_ECC_M_TABLE[v][0];
+                    const lenBits = v <= 9 ? 8 : 16;
+                    const maxBytes = cap - Math.floor((4 + lenBits + 7) / 8);
+                    if (length <= maxBytes) {
+                        version = v;
+                        break;
+                    }
+                }
+                if (version === 0) throw new Error('URL is too long for QR generator.');
+
+                const [totalData, ecPerBlock, g1Blocks, g1Len, g2Blocks, g2Len, align] = QR_ECC_M_TABLE[version];
+                const lenBits = version <= 9 ? 8 : 16;
+                const bits = [];
+                const pushBits = (val, count) => {
+                    for (let i = count - 1; i >= 0; i--) bits.push((val >> i) & 1);
+                };
+
+                pushBits(0b0100, 4);
+                pushBits(length, lenBits);
+                for (let i = 0; i < rawBytes.length; i++) pushBits(rawBytes[i], 8);
+
+                const maxDataBits = totalData * 8;
+                pushBits(0, Math.min(4, maxDataBits - bits.length));
+                while (bits.length % 8 !== 0) bits.push(0);
+
+                const codewords = [];
+                for (let i = 0; i < bits.length; i += 8) {
+                    let val = 0;
+                    for (let j = 0; j < 8; j++) val = (val << 1) | bits[i + j];
+                    codewords.push(val);
+                }
+                const padBytes = [0xEC, 0x11];
+                let padIdx = 0;
+                while (codewords.length < totalData) {
+                    codewords.push(padBytes[padIdx++ % 2]);
+                }
+
+                const dataBlocks = [];
+                const ecBlocks = [];
+                let pos = 0;
+                for (let b = 0; b < g1Blocks; b++) {
+                    const blk = codewords.slice(pos, pos + g1Len);
+                    pos += g1Len;
+                    dataBlocks.push(blk);
+                    ecBlocks.push(rsEncodeBlock(blk, ecPerBlock));
+                }
+                for (let b = 0; b < g2Blocks; b++) {
+                    const blk = codewords.slice(pos, pos + g2Len);
+                    pos += g2Len;
+                    dataBlocks.push(blk);
+                    ecBlocks.push(rsEncodeBlock(blk, ecPerBlock));
+                }
+
+                const finalBytes = [];
+                const maxDLen = Math.max(g1Len, g2Len);
+                for (let i = 0; i < maxDLen; i++) {
+                    for (let b = 0; b < dataBlocks.length; b++) {
+                        if (i < dataBlocks[b].length) finalBytes.push(dataBlocks[b][i]);
+                    }
+                }
+                for (let i = 0; i < ecPerBlock; i++) {
+                    for (let b = 0; b < ecBlocks.length; b++) {
+                        finalBytes.push(ecBlocks[b][i]);
+                    }
+                }
+
+                const size = version * 4 + 17;
+                const modules = Array.from({ length: size }, () => new Uint8Array(size));
+                const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+
+                const setFunc = (r, c, dark) => {
+                    modules[r][c] = dark ? 1 : 0;
+                    isFunc[r][c] = 1;
+                };
+
+                const drawFinder = (r0, c0) => {
+                    for (let dy = -1; dy <= 7; dy++) {
+                        for (let dx = -1; dx <= 7; dx++) {
+                            const r = r0 + dy, c = c0 + dx;
+                            if (r >= 0 && r < size && c >= 0 && c < size) {
+                                const dark = (dx >= 0 && dx <= 6 && (dy === 0 || dy === 6)) ||
+                                             (dy >= 0 && dy <= 6 && (dx === 0 || dx === 6)) ||
+                                             (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4);
+                                setFunc(r, c, dark);
+                            }
+                        }
+                    }
+                };
+
+                drawFinder(0, 0);
+                drawFinder(0, size - 7);
+                drawFinder(size - 7, 0);
+
+                for (let i = 8; i < size - 8; i++) {
+                    setFunc(6, i, i % 2 === 0);
+                    setFunc(i, 6, i % 2 === 0);
+                }
+
+                for (let ri = 0; ri < align.length; ri++) {
+                    for (let ci = 0; ci < align.length; ci++) {
+                        const r = align[ri], c = align[ci];
+                        if ((r === 6 && c === 6) || (r === 6 && c === size - 7) || (r === size - 7 && c === 6)) continue;
+                        for (let dy = -2; dy <= 2; dy++) {
+                            for (let dx = -2; dx <= 2; dx++) {
+                                setFunc(r + dy, c + dx, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+                            }
+                        }
+                    }
+                }
+
+                setFunc(size - 8, 8, true);
+                for (let i = 0; i < 9; i++) {
+                    if (!isFunc[8][i]) setFunc(8, i, false);
+                    if (!isFunc[i][8]) setFunc(i, 8, false);
+                }
+                for (let i = 0; i < 8; i++) {
+                    setFunc(8, size - 1 - i, false);
+                    setFunc(size - 1 - i, 8, false);
+                }
+
+                if (version >= 7) {
+                    const vbits = bchVersionBits(version);
+                    for (let i = 0; i < 18; i++) {
+                        const bit = ((vbits >> i) & 1) === 1;
+                        const a = size - 11 + (i % 3);
+                        const b = Math.floor(i / 3);
+                        setFunc(a, b, bit);
+                        setFunc(b, a, bit);
+                    }
+                }
+
+                const allBits = [];
+                for (let i = 0; i < finalBytes.length; i++) {
+                    for (let b = 7; b >= 0; b--) allBits.push((finalBytes[i] >> b) & 1);
+                }
+
+                let bitIdx = 0;
+                let upward = true;
+                for (let col = size - 1; col > 0; col -= 2) {
+                    if (col === 6) col--;
+                    for (let step = 0; step < size; step++) {
+                        const r = upward ? (size - 1 - step) : step;
+                        for (let dc = 0; dc >= -1; dc--) {
+                            const c = col + dc;
+                            if (!isFunc[r][c]) {
+                                modules[r][c] = (bitIdx < allBits.length && allBits[bitIdx] === 1) ? 1 : 0;
+                                bitIdx++;
+                            }
+                        }
+                    }
+                    upward = !upward;
+                }
+
+                const writeFormat = (mat, mask) => {
+                    const fbits = bchFormatBits(0b00, mask);
+                    for (let i = 0; i < 6; i++) mat[8][i] = (fbits >> (14 - i)) & 1;
+                    mat[8][7] = (fbits >> 8) & 1;
+                    mat[8][8] = (fbits >> 7) & 1;
+                    mat[7][8] = (fbits >> 6) & 1;
+                    for (let i = 0; i < 6; i++) mat[5 - i][8] = (fbits >> (5 - i)) & 1;
+                    for (let i = 0; i < 7; i++) mat[size - 1 - i][8] = (fbits >> (14 - i)) & 1;
+                    for (let i = 0; i < 8; i++) mat[8][size - 8 + i] = (fbits >> (7 - i)) & 1;
+                };
+
+                const maskFns = [
+                    (r, c) => (r + c) % 2 === 0,
+                    (r)    => r % 2 === 0,
+                    (_, c) => c % 3 === 0,
+                    (r, c) => (r + c) % 3 === 0,
+                    (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+                    (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+                    (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+                    (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+                ];
+
+                const scorePenalty = (mat) => {
+                    let score = 0;
+                    for (let r = 0; r < size; r++) {
+                        let rv = mat[r][0], rl = 1;
+                        for (let c = 1; c < size; c++) {
+                            if (mat[r][c] === rv) {
+                                rl++;
+                                if (rl === 5) score += 3;
+                                else if (rl > 5) score += 1;
+                            } else {
+                                rv = mat[r][c];
+                                rl = 1;
+                            }
+                        }
+                    }
+                    for (let c = 0; c < size; c++) {
+                        let rv = mat[0][c], rl = 1;
+                        for (let r = 1; r < size; r++) {
+                            if (mat[r][c] === rv) {
+                                rl++;
+                                if (rl === 5) score += 3;
+                                else if (rl > 5) score += 1;
+                            } else {
+                                rv = mat[r][c];
+                                rl = 1;
+                            }
+                        }
+                    }
+                    for (let r = 0; r < size - 1; r++) {
+                        for (let c = 0; c < size - 1; c++) {
+                            const v = mat[r][c];
+                            if (v === mat[r][c + 1] && v === mat[r + 1][c] && v === mat[r + 1][c + 1]) {
+                                score += 3;
+                            }
+                        }
+                    }
+                    return score;
+                };
+
+                let bestMat = null;
+                let bestScore = Infinity;
+                for (let m = 0; m < 8; m++) {
+                    const cand = modules.map(row => Uint8Array.from(row));
+                    const fn = maskFns[m];
+                    for (let r = 0; r < size; r++) {
+                        for (let c = 0; c < size; c++) {
+                            if (!isFunc[r][c] && fn(r, c)) cand[r][c] ^= 1;
+                        }
+                    }
+                    writeFormat(cand, m);
+                    const sc = scorePenalty(cand);
+                    if (sc < bestScore) {
+                        bestScore = sc;
+                        bestMat = cand;
+                    }
+                }
+                return bestMat;
+            }
+
+            function drawQrToCanvas(canvas, matrix, targetPx = 520, quietModules = 4) {
+                const count = matrix.length;
+                const totalModules = count + quietModules * 2;
+                const scale = Math.max(4, Math.floor(targetPx / totalModules));
+                const actualPx = totalModules * scale;
+                canvas.width = actualPx;
+                canvas.height = actualPx;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, actualPx, actualPx);
+                ctx.fillStyle = '#18181B';
+                for (let r = 0; r < count; r++) {
+                    for (let c = 0; c < count; c++) {
+                        if (matrix[r][c]) {
+                            ctx.fillRect((c + quietModules) * scale, (r + quietModules) * scale, scale, scale);
+                        }
+                    }
+                }
+            }
+
+            /* ======================================================================
+               4. EXACT INTEGER CENTS PRICING & ORDER SUMMARY HELPERS
+               ====================================================================== */
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function getItemPriceCents(item) {
+                const raw = Number(item.price);
+                if (!Number.isFinite(raw) || raw < 0) return 0;
+                return Math.round(raw * 100);
+            }
+
+            function formatCents(cents) {
+                const safeCents = Math.max(0, Math.round(Number(cents) || 0));
+                return '$' + (safeCents / 100).toFixed(2);
+            }
+
+            function computeStashTotals() {
+                let totalCents = 0;
+                let totalCount = 0;
+                storeMenu.forEach(item => {
+                    if (!item.show || item.soldOut) return;
+                    const qty = Math.max(0, Math.floor(Number(stash[item.id]) || 0));
+                    if (qty > 0) {
+                        totalCents += qty * getItemPriceCents(item);
+                        totalCount += qty;
+                    }
+                });
+                return { totalCents, totalCount };
+            }
+
+            function buildCompactOrderNote() {
+                const standName = (storeConfig.title || 'Snack Stand').trim();
+                const parts = [];
+                storeMenu.forEach(item => {
+                    if (!item.show || item.soldOut) return;
+                    const qty = stash[item.id] || 0;
+                    if (qty > 0) parts.push(`${qty}x ${item.name}`);
+                });
+                const summary = `${standName}: ${parts.join(', ')}`;
+                return summary.length > 190 ? summary.slice(0, 187) + '...' : summary;
+            }
+
+            function buildFullReceiptText() {
+                const lines = [`⚡ ${(storeConfig.title || 'MEGA SNACK SHACK').toUpperCase()} ORDER ⚡`];
+                const { totalCents } = computeStashTotals();
+                storeMenu.forEach(item => {
+                    if (!item.show || item.soldOut) return;
+                    const qty = stash[item.id] || 0;
+                    if (qty > 0) {
+                        const lineCents = qty * getItemPriceCents(item);
+                        lines.push(`${qty}x ${item.name} - ${formatCents(lineCents)}`);
+                    }
+                });
+                lines.push(`TOTAL DUE: ${formatCents(totalCents)}`);
+                return lines.join('\n');
+            }
+
+            function copyTextToClipboardSync(text) {
+                let copied = false;
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.left = '-9999px';
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    copied = document.execCommand('copy');
+                } catch (_) { /* ignore */ }
+                document.body.removeChild(textarea);
+
+                if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).catch(() => {});
+                    copied = true;
+                }
+                return copied;
+            }
+
+            /* ======================================================================
+               5. STOREFRONT RENDERING & ITEM INTERACTIONS
+               ====================================================================== */
+            function resolveItemArtKey(item) {
+                const key = item.art || (ARTWORK_LIBRARY[item.id] ? item.id : 'emoji');
+                return ARTWORK_LIBRARY[key] ? key : 'emoji';
+            }
+
+            function buildItemStageHtml(item) {
+                const artKey = resolveItemArtKey(item);
+                if (ARTWORK_LIBRARY[artKey]) {
+                    return ARTWORK_LIBRARY[artKey];
+                }
+                return `
+                    <div class="emoji-stage-wrap" aria-hidden="true">
+                        <span class="emoji-spark es1">✨</span>
+                        <span class="emoji-spark es2">⚡</span>
+                        <span class="emoji-bounce-actor">${escapeHtml(item.emoji || '🍿')}</span>
+                        <span class="emoji-spark es3">💥</span>
+                    </div>
+                `;
+            }
+
+            function renderStandBranding() {
+                const titleText = storeConfig.title || 'Mega Snack Shack';
+                document.title = `⚡ ${titleText} & Drink Stand ⚡`;
+                document.getElementById('hero-title-text').textContent = titleText;
+                document.getElementById('hero-subtitle-text').textContent = storeConfig.subtitle || '';
+
+                const marqueeChunk = (storeConfig.marqueeText || '⚡ MEGA SNACK SHACK ⚡').trim();
+                document.getElementById('marquee-track').textContent = `${marqueeChunk} ${marqueeChunk} `;
+            }
+
+            function renderMenu() {
+                const root = document.getElementById('menu-sections-root');
+                root.innerHTML = '';
+
+                storeMenu.forEach(item => {
+                    if ((!item.show || item.soldOut) && stash[item.id]) {
+                        delete stash[item.id];
+                    }
+                });
+
+                const seenCats = new Set(storeCategories.map(c => c.id));
+                const categoriesToRender = storeCategories.slice();
+                storeMenu.forEach(item => {
+                    if (item.show && item.category && !seenCats.has(item.category)) {
+                        seenCats.add(item.category);
+                        categoriesToRender.push({
+                            id: item.category,
+                            title: item.category.charAt(0).toUpperCase() + item.category.slice(1),
+                            icon: '⭐',
+                            themeClass: 'drinks-tag'
+                        });
+                    }
+                });
+
+                categoriesToRender.forEach(cat => {
+                    const visibleItems = storeMenu.filter(item => item.show && item.category === cat.id);
+                    if (visibleItems.length === 0) return;
+
+                    const section = document.createElement('section');
+                    section.className = 'category-section';
+                    const headingId = `heading-${cat.id.replace(/[^a-z0-9_-]/gi, '')}`;
+                    section.setAttribute('aria-labelledby', headingId);
+
+                    section.innerHTML = `
+                        <div class="category-header ${escapeHtml(cat.themeClass || 'drinks-tag')}">
+                            <span style="font-size: 1.4rem;">${escapeHtml(cat.icon || '🥤')}</span>
+                            <h2 id="${headingId}">${escapeHtml(cat.title)}</h2>
+                        </div>
+                        <div class="menu-grid"></div>
+                    `;
+
+                    const grid = section.querySelector('.menu-grid');
+
+                    visibleItems.forEach(item => {
+                        const qty = stash[item.id] || 0;
+                        const priceCents = getItemPriceCents(item);
+                        const stageBg = item.bg || '#FEF9C3';
+                        const artKey = resolveItemArtKey(item);
+                        const animClass = ARTWORK_LIBRARY[artKey] ? `art-${artKey}` : 'card-custom-emoji';
+
+                        const card = document.createElement('article');
+                        card.id = `card-${item.id}`;
+                        card.className = `menu-card ${animClass} ${qty > 0 ? 'selected' : ''} ${item.soldOut ? 'is-sold-out' : ''}`;
+
+                        card.innerHTML = `
+                            ${item.soldOut ? '<span class="sold-out-stamp">SOLD OUT</span>' : ''}
+                            <div class="card-top">
+                                <div class="icon-stage" style="background-color: ${escapeHtml(stageBg)};">
+                                    ${buildItemStageHtml(item)}
+                                </div>
+                                <div class="item-info">
+                                    <h3 class="item-name">${escapeHtml(item.name)}</h3>
+                                    <p class="item-tagline">${escapeHtml(item.tagline || '')}</p>
+                                    <span class="price-badge">${formatCents(priceCents)}</span>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <span class="tap-hint">${item.soldOut ? 'Sold out' : (qty > 0 ? 'In your stash!' : 'Tap card to add')}</span>
+                                <div class="stepper">
+                                    ${(!item.soldOut && qty > 0) ? `
+                                        <button type="button" class="btn-step btn-minus" aria-label="Remove one ${escapeHtml(item.name)}" data-action="minus">&minus;</button>
+                                        <span class="qty-pill">${qty}</span>
+                                    ` : ''}
+                                    <button type="button" class="btn-step btn-plus" aria-label="Add one ${escapeHtml(item.name)}" data-action="plus" ${item.soldOut ? 'disabled' : ''}>+</button>
+                                </div>
+                            </div>
+                        `;
+
+                        card.addEventListener('click', (e) => {
+                            if (item.soldOut) return;
+                            const minusBtn = e.target.closest('[data-action="minus"]');
+                            if (minusBtn) {
+                                e.stopPropagation();
+                                updateItem(item.id, -1, e, false);
+                            } else {
+                                updateItem(item.id, 1, e, true);
+                            }
+                        });
+
+                        grid.appendChild(card);
+                    });
+
+                    root.appendChild(section);
+                });
+            }
+
+            function spawnCallout(text, x, y) {
+                const el = document.createElement('div');
+                el.className = 'floating-callout';
+                el.textContent = text;
+                el.style.left = x + 'px';
+                el.style.top = (y - 16) + 'px';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 860);
+            }
+
+            function updateItem(id, delta, event, triggerBurst = false) {
+                const itemObj = storeMenu.find(i => i.id === id);
+                if (!itemObj || !itemObj.show || itemObj.soldOut) return;
+
+                const current = stash[id] || 0;
+                const next = Math.max(0, current + delta);
+                if (next === 0) delete stash[id];
+                else stash[id] = next;
+
+                renderMenu();
+                updateTotals();
+
+                if (triggerBurst && delta > 0) {
+                    const cardEl = document.getElementById(`card-${id}`);
+                    if (cardEl) {
+                        cardEl.classList.remove('is-acting');
+                        void cardEl.offsetWidth;
+                        cardEl.classList.add('is-acting');
+                        setTimeout(() => {
+                            const freshCard = document.getElementById(`card-${id}`);
+                            if (freshCard) freshCard.classList.remove('is-acting');
+                        }, 700);
+
+                        if (event) {
+                            const rect = cardEl.getBoundingClientRect();
+                            const clickX = event.clientX || (rect.left + rect.width / 2);
+                            const clickY = event.clientY || (rect.top + 30);
+                            spawnCallout(itemObj.callout || 'AWESOME!! ⚡', clickX, clickY);
+                        }
+                    }
+                }
+            }
+
+            function updateTotals() {
+                const { totalCents, totalCount } = computeStashTotals();
+                document.getElementById('stash-total').textContent = formatCents(totalCents);
+                document.getElementById('stash-count-label').textContent = `(${totalCount} ${totalCount === 1 ? 'item' : 'items'})`;
+                document.getElementById('header-badge-count').textContent = totalCount;
+
+                const isEmpty = totalCount === 0;
+                document.getElementById('btn-clear').disabled = isEmpty;
+                document.getElementById('btn-checkout').disabled = isEmpty;
+            }
+
+            function clearStash() {
+                stash = {};
+                renderMenu();
+                updateTotals();
+            }
+
+            /* ======================================================================
+               6. MULTI-PROVIDER CHECKOUT (Cash App, Venmo, PayPal — Zero Handle Leak)
+               ====================================================================== */
+            function openCheckoutModal() {
+                const receiptList = document.getElementById('receipt-list');
+                receiptList.innerHTML = '';
+
+                const { totalCents, totalCount } = computeStashTotals();
+                if (totalCount === 0) return;
+
+                storeMenu.forEach(item => {
+                    if (!item.show || item.soldOut) return;
+                    const qty = stash[item.id] || 0;
+                    if (qty > 0) {
+                        const lineSubtotalCents = qty * getItemPriceCents(item);
+                        const li = document.createElement('li');
+                        li.className = 'receipt-row';
+                        li.innerHTML = `
+                            <span>${qty}x ${escapeHtml(item.name)}</span>
+                            <span>${formatCents(lineSubtotalCents)}</span>
+                        `;
+                        receiptList.appendChild(li);
+                    }
+                });
+
+                const formattedTotal = formatCents(totalCents);
+                document.getElementById('receipt-total-val').textContent = formattedTotal;
+
+                const stack = document.getElementById('pay-methods-stack');
+                const btnCash = document.getElementById('btn-pay-cashapp');
+                const btnVenmo = document.getElementById('btn-pay-venmo');
+                const btnPaypal = document.getElementById('btn-pay-paypal');
+                const toastEl = document.getElementById('payment-clipboard-toast');
+                const scanInfoPill = document.getElementById('scan-qr-info-pill');
+
+                toastEl.hidden = true;
+
+                if (hasAnyHandles(hiddenHandles)) {
+                    stack.hidden = false;
+                    scanInfoPill.hidden = true;
+
+                    btnCash.hidden = !hiddenHandles.cash;
+                    if (hiddenHandles.cash) {
+                        btnCash.textContent = `💚 Pay ${formattedTotal} on Cash App`;
+                    }
+
+                    btnVenmo.hidden = !hiddenHandles.venmo;
+                    if (hiddenHandles.venmo) {
+                        btnVenmo.textContent = `💙 Pay ${formattedTotal} on Venmo`;
+                    }
+
+                    btnPaypal.hidden = !hiddenHandles.paypal;
+                    if (hiddenHandles.paypal) {
+                        btnPaypal.textContent = `💛 Pay ${formattedTotal} on PayPal`;
+                    }
+                } else {
+                    stack.hidden = true;
+                    scanInfoPill.hidden = false;
+                }
+
+                document.getElementById('checkout-modal').classList.add('open');
+                launchConfetti();
+            }
+
+            function closeCheckoutModal() {
+                document.getElementById('checkout-modal').classList.remove('open');
+            }
+
+            function launchProviderPayment(provider) {
+                const { totalCents, totalCount } = computeStashTotals();
+                if (totalCount === 0 || totalCents <= 0) return;
+
+                const amountStr = (totalCents / 100).toFixed(2);
+                const compactNote = buildCompactOrderNote();
+                const toastEl = document.getElementById('payment-clipboard-toast');
+
+                // Always copy itemized summary to buyer's clipboard before opening payment app
+                copyTextToClipboardSync(`${compactNote} (${formatCents(totalCents)})`);
+
+                let targetUrl = '';
+                if (provider === 'cash' && hiddenHandles.cash) {
+                    targetUrl = `https://cash.app/$${encodeURIComponent(hiddenHandles.cash)}/${amountStr}`;
+                    toastEl.textContent = '📋 Itemized order copied! Paste into Cash App\'s "For" note.';
+                    toastEl.hidden = false;
+                } else if (provider === 'venmo' && hiddenHandles.venmo) {
+                    targetUrl = `https://venmo.com/${encodeURIComponent(hiddenHandles.venmo)}?txn=pay&amount=${amountStr}&note=${encodeURIComponent(compactNote)}`;
+                    toastEl.textContent = '✨ Opening Venmo with your items & total pre-filled (also copied to clipboard)!';
+                    toastEl.hidden = false;
+                } else if (provider === 'paypal' && hiddenHandles.paypal) {
+                    targetUrl = `https://www.paypal.com/paypalme/${encodeURIComponent(hiddenHandles.paypal)}/${amountStr}`;
+                    toastEl.textContent = '📋 Itemized order copied! Paste into PayPal\'s payment note.';
+                    toastEl.hidden = false;
+                }
+
+                if (!targetUrl) return;
+                const popup = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+                if (!popup) {
+                    window.location.href = targetUrl;
+                }
+            }
+
+            function copyReceiptList() {
+                const text = buildFullReceiptText();
+                if (copyTextToClipboardSync(text)) {
+                    const copyBtn = document.getElementById('btn-copy-receipt');
+                    const orig = copyBtn.innerHTML;
+                    copyBtn.innerHTML = '✅ Copied!';
+                    setTimeout(() => { copyBtn.innerHTML = orig; }, 1600);
+                }
+            }
+
+            function startNewOrder() {
+                closeCheckoutModal();
+                clearStash();
+                spawnCallout('THANK YOU!! 🎉', window.innerWidth / 2, window.innerHeight - 90);
+            }
+
+            /* ======================================================================
+               7. HIDDEN OWNER STUDIO (?setup / #setup): VISUAL POS EDITOR & QR MAKER
+               ====================================================================== */
+            let ownerDraftHandles = {
+                cash: hiddenHandles.cash || '',
+                venmo: hiddenHandles.venmo || '',
+                paypal: hiddenHandles.paypal || ''
+            };
+            let ownerSiteUrl = (window.location.protocol.startsWith('http'))
+                ? (window.location.origin + window.location.pathname)
+                : '';
+
+            function slugifyId(text, fallbackPrefix = 'item') {
+                const base = String(text || '')
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, '-')
+                    .replace(/^-+|-+$/g, '')
+                    .slice(0, 28);
+                return base || `${fallbackPrefix}-${Date.now().toString(36).slice(-4)}`;
+            }
+
+            function safeJsLiteral(val) {
+                return JSON.stringify(val).replace(/<\//g, '<\\/');
+            }
+
+            function buildCleanIndexHtmlSource() {
+                const configBlock = [
+                    '',
+                    '        const STAND_CONFIG = Object.freeze({',
+                    `            title: ${safeJsLiteral(storeConfig.title || 'Mega Snack Shack')},`,
+                    `            subtitle: ${safeJsLiteral(storeConfig.subtitle || '')},`,
+                    `            marqueeText: ${safeJsLiteral(storeConfig.marqueeText || '')}`,
+                    '        });',
+                    '',
+                    '        const CATEGORY_VARIABLES = Object.freeze([',
+                    ...storeCategories.map((c, idx) => {
+                        const comma = idx < storeCategories.length - 1 ? ',' : '';
+                        return `            Object.freeze({ id: ${safeJsLiteral(c.id)}, title: ${safeJsLiteral(c.title)}, icon: ${safeJsLiteral(c.icon || '⭐')}, themeClass: ${safeJsLiteral(c.themeClass || 'drinks-tag')} })${comma}`;
+                    }),
+                    '        ]);',
+                    '',
+                    '        const MENU_VARIABLES = Object.freeze([',
+                    ...storeMenu.map((m, idx) => {
+                        const comma = idx < storeMenu.length - 1 ? ',' : '';
+                        const priceNum = Number.isFinite(Number(m.price)) ? Number(Number(m.price).toFixed(2)) : 0;
+                        const fields = [
+                            `id: ${safeJsLiteral(m.id)}`,
+                            `name: ${safeJsLiteral(m.name)}`,
+                            `price: ${priceNum.toFixed(2)}`,
+                            `category: ${safeJsLiteral(m.category)}`,
+                            `art: ${safeJsLiteral(m.art || 'emoji')}`
+                        ];
+                        if ((m.art || 'emoji') === 'emoji' || m.emoji) {
+                            fields.push(`emoji: ${safeJsLiteral(m.emoji || '🍿')}`);
+                        }
+                        fields.push(
+                            `tagline: ${safeJsLiteral(m.tagline || '')}`,
+                            `callout: ${safeJsLiteral(m.callout || 'AWESOME!! ⚡')}`,
+                            `bg: ${safeJsLiteral(m.bg || '#FEF9C3')}`,
+                            `show: ${Boolean(m.show)}`,
+                            `soldOut: ${Boolean(m.soldOut)}`
+                        );
+                        return `            Object.freeze({ ${fields.join(', ')} })${comma}`;
+                    }),
+                    '        ]);',
+                    '    '
+                ].join('\n');
+
+                let updatedHtml = PRISTINE_HTML_SNAPSHOT.replace(
+                    /(<script id="owner-menu-variables">)[\s\S]*?(<\/script>)/,
+                    `$1${configBlock}$2`
+                );
+
+                const safeTitle = escapeHtml(storeConfig.title || 'Mega Snack Shack');
+                updatedHtml = updatedHtml.replace(
+                    /<title>[\s\S]*?<\/title>/,
+                    `<title>⚡ ${safeTitle} &amp; Drink Stand ⚡</title>`
+                );
+                return updatedHtml;
+            }
+
+            function downloadUpdatedIndexHtml() {
+                const source = buildCleanIndexHtmlSource();
+                const blob = new Blob([source], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+                spawnCallout('DOWNLOADED index.html! 💾', window.innerWidth / 2, 90);
+            }
+
+            function computeOwnerQrLink() {
+                const base = (ownerSiteUrl || '').trim();
+                const token = obfuscateHandlesToken(ownerDraftHandles);
+                if (!base || !token) return { url: '', token, validBase: /^https?:\/\//i.test(base) };
+                const cleanBase = base.split('?')[0].split('#')[0];
+                return {
+                    url: `${cleanBase}?k=${token}`,
+                    token,
+                    validBase: /^https?:\/\//i.test(cleanBase)
+                };
+            }
+
+            function refreshQrStudioWidget() {
+                const canvas = document.getElementById('owner-qr-canvas');
+                const badgesWrap = document.getElementById('owner-handle-badges');
+                const warnBox = document.getElementById('owner-qr-warning');
+                const btnDlSign = document.getElementById('btn-dl-qr-sign');
+                const btnDlRaw = document.getElementById('btn-dl-qr-raw');
+                const btnCopyLink = document.getElementById('btn-copy-qr-link');
+                const btnTestCheckout = document.getElementById('btn-test-qr-handles');
+                if (!canvas) return;
+
+                const c = sanitizeCashHandle(ownerDraftHandles.cash);
+                const v = sanitizeVenmoHandle(ownerDraftHandles.venmo);
+                const p = sanitizePaypalHandle(ownerDraftHandles.paypal);
+
+                badgesWrap.innerHTML = `
+                    <span class="status-pill" style="background:${c ? 'var(--lime)' : '#F4F4F5'};">💚 Cash App ${c ? '✓' : 'Off'}</span>
+                    <span class="status-pill" style="background:${v ? 'var(--venmo-blue)' : '#F4F4F5'};">💙 Venmo ${v ? '✓' : 'Off'}</span>
+                    <span class="status-pill" style="background:${p ? 'var(--paypal-gold)' : '#F4F4F5'};">💛 PayPal ${p ? '✓' : 'Off'}</span>
+                `;
+
+                const { url, validBase } = computeOwnerQrLink();
+                const hasHandles = Boolean(c || v || p);
+
+                if (!hasHandles || !url || !validBase) {
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = 360;
+                    canvas.height = 360;
+                    ctx.fillStyle = '#FAFAFA';
+                    ctx.fillRect(0, 0, 360, 360);
+                    ctx.fillStyle = '#71717A';
+                    ctx.font = '700 18px Fredoka, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Enter your https:// site URL', 180, 168);
+                    ctx.fillText('& at least 1 payment handle', 180, 196);
+
+                    if (!validBase && (ownerSiteUrl || '').trim()) {
+                        warnBox.textContent = '⚠️ Enter your public https:// GitHub Pages URL (not a local file:// path) so customer cameras can open your menu.';
+                        warnBox.hidden = false;
+                    } else if (!validBase) {
+                        warnBox.textContent = '💡 Paste your public https:// GitHub Pages link above to generate your permanent QR code.';
+                        warnBox.hidden = false;
+                    } else {
+                        warnBox.textContent = '💡 Enter at least one handle (Cash App, Venmo, or PayPal) to generate your obfuscated QR code.';
+                        warnBox.hidden = false;
+                    }
+
+                    btnDlSign.disabled = true;
+                    btnDlRaw.disabled = true;
+                    btnCopyLink.disabled = true;
+                    btnTestCheckout.disabled = !hasHandles;
+                    return;
+                }
+
+                try {
+                    const mat = generateQrMatrix(url);
+                    drawQrToCanvas(canvas, mat, 520, 4);
+                    warnBox.hidden = true;
+                    btnDlSign.disabled = false;
+                    btnDlRaw.disabled = false;
+                    btnCopyLink.disabled = false;
+                    btnTestCheckout.disabled = false;
+                } catch (err) {
+                    warnBox.textContent = '⚠️ ' + err.message;
+                    warnBox.hidden = false;
+                    btnDlSign.disabled = true;
+                    btnDlRaw.disabled = true;
+                    btnCopyLink.disabled = true;
+                }
+            }
+
+            function downloadPrintableQrSign(rawOnly = false) {
+                const { url, validBase } = computeOwnerQrLink();
+                if (!url || !validBase) return;
+                const mat = generateQrMatrix(url);
+
+                if (rawOnly) {
+                    const rawCanvas = document.createElement('canvas');
+                    drawQrToCanvas(rawCanvas, mat, 900, 4);
+                    triggerCanvasDownload(rawCanvas, 'snack-stand-qr.png');
+                    return;
+                }
+
+                const poster = document.createElement('canvas');
+                poster.width = 1200;
+                poster.height = 1520;
+                const ctx = poster.getContext('2d');
+
+                // Cream background + arcade polka dots
+                ctx.fillStyle = '#FFFDF5';
+                ctx.fillRect(0, 0, poster.width, poster.height);
+                ctx.fillStyle = '#FFE8A3';
+                for (let y = 24; y < poster.height; y += 48) {
+                    for (let x = 24; x < poster.width; x += 48) {
+                        ctx.beginPath();
+                        ctx.arc(x, y, 5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                // Outer Neo-Brutalist card frame
+                ctx.fillStyle = '#18181B';
+                roundRectFill(ctx, 86, 86, 1044, 1364, 44);
+                ctx.fillStyle = '#FFD60A';
+                roundRectFill(ctx, 70, 70, 1044, 1364, 44);
+                ctx.lineWidth = 10;
+                ctx.strokeStyle = '#18181B';
+                roundRectStroke(ctx, 70, 70, 1044, 1364, 44);
+
+                // Stand Title Header
+                ctx.fillStyle = '#18181B';
+                ctx.textAlign = 'center';
+                ctx.font = '700 68px Fredoka, "Trebuchet MS", sans-serif';
+                const title = (storeConfig.title || 'MEGA SNACK SHACK').toUpperCase();
+                ctx.fillText(title.slice(0, 26), 592, 195);
+
+                // Call-to-action pill
+                ctx.fillStyle = '#FF4D8D';
+                roundRectFill(ctx, 212, 232, 760, 82, 41);
+                roundRectStroke(ctx, 212, 232, 760, 82, 41);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '700 38px Fredoka, "Trebuchet MS", sans-serif';
+                ctx.fillText('📱 SCAN FOR MENU & INSTANT PAY', 592, 286);
+
+                // Crisp QR container
+                const qrCanvas = document.createElement('canvas');
+                drawQrToCanvas(qrCanvas, mat, 780, 4);
+                const qrX = Math.round((1184 - 780) / 2);
+                const qrY = 365;
+                ctx.fillStyle = '#18181B';
+                roundRectFill(ctx, qrX + 14, qrY + 14, 780, 780, 32);
+                ctx.fillStyle = '#FFFFFF';
+                roundRectFill(ctx, qrX, qrY, 780, 780, 32);
+                ctx.drawImage(qrCanvas, qrX + 20, qrY + 20, 740, 740);
+                roundRectStroke(ctx, qrX, qrY, 780, 780, 32);
+
+                // Accepted payment badges (Zero raw handles printed!)
+                const activeProviders = [];
+                if (sanitizeCashHandle(ownerDraftHandles.cash)) activeProviders.push({ label: '💚 Cash App', bg: '#39FF14' });
+                if (sanitizeVenmoHandle(ownerDraftHandles.venmo)) activeProviders.push({ label: '💙 Venmo', bg: '#38BDF8' });
+                if (sanitizePaypalHandle(ownerDraftHandles.paypal)) activeProviders.push({ label: '💛 PayPal', bg: '#FFFFFF' });
+
+                const badgeW = 270, badgeH = 68, gap = 24;
+                const totalW = activeProviders.length * badgeW + (activeProviders.length - 1) * gap;
+                let startX = Math.round(592 - totalW / 2);
+                activeProviders.forEach(p => {
+                    ctx.fillStyle = '#18181B';
+                    roundRectFill(ctx, startX + 6, 1206, badgeW, badgeH, 34);
+                    ctx.fillStyle = p.bg;
+                    roundRectFill(ctx, startX, 1200, badgeW, badgeH, 34);
+                    ctx.lineWidth = 6;
+                    roundRectStroke(ctx, startX, 1200, badgeW, badgeH, 34);
+                    ctx.fillStyle = '#18181B';
+                    ctx.font = '700 30px Fredoka, "Trebuchet MS", sans-serif';
+                    ctx.fillText(p.label, startX + badgeW / 2, 1245);
+                    startX += badgeW + gap;
+                });
+
+                ctx.fillStyle = '#18181B';
+                ctx.font = '700 28px "Space Grotesk", sans-serif';
+                ctx.fillText('Tap items to calculate your total • Zero math required!', 592, 1355);
+
+                triggerCanvasDownload(poster, 'snack-stand-printable-sign.png');
+            }
+
+            function roundRectFill(ctx, x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.arcTo(x + w, y, x + w, y + h, r);
+                ctx.arcTo(x + w, y + h, x, y + h, r);
+                ctx.arcTo(x, y + h, x, y, r);
+                ctx.arcTo(x, y, x + w, y, r);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            function roundRectStroke(ctx, x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.arcTo(x + w, y, x + w, y + h, r);
+                ctx.arcTo(x + w, y + h, x, y + h, r);
+                ctx.arcTo(x, y + h, x, y, r);
+                ctx.arcTo(x, y, x + w, y, r);
+                ctx.closePath();
+                ctx.stroke();
+            }
+
+            function triggerCanvasDownload(canvas, filename) {
+                const link = document.createElement('a');
+                link.download = filename;
+                link.href = canvas.toDataURL('image/png');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+
+            function renderOwnerStudio() {
+                const studioRoot = document.getElementById('owner-studio-root');
+                const storeHeader = document.getElementById('storefront-header');
+                const storeMain = document.getElementById('menu-sections-root');
+                const storeFooter = document.getElementById('storefront-footer');
+                const returnPill = document.getElementById('btn-return-studio');
+
+                if (!isOwnerStudioActive) {
+                    studioRoot.hidden = true;
+                    returnPill.hidden = true;
+                    storeHeader.hidden = false;
+                    storeMain.hidden = false;
+                    storeFooter.hidden = false;
+                    return;
+                }
+
+                if (isPreviewingFromStudio) {
+                    studioRoot.hidden = true;
+                    returnPill.hidden = false;
+                    storeHeader.hidden = false;
+                    storeMain.hidden = false;
+                    storeFooter.hidden = false;
+                    renderStandBranding();
+                    renderMenu();
+                    updateTotals();
+                    return;
+                }
+
+                // Show Owner Studio, hide customer storefront
+                studioRoot.hidden = false;
+                returnPill.hidden = true;
+                storeHeader.hidden = true;
+                storeMain.hidden = true;
+                storeFooter.hidden = true;
+
+                const catOptionsHtml = (selectedId) => storeCategories.map(c =>
+                    `<option value="${escapeHtml(c.id)}" ${c.id === selectedId ? 'selected' : ''}>${escapeHtml(c.icon || '')} ${escapeHtml(c.title)}</option>`
+                ).join('');
+
+                const artOptionsHtml = (selectedArt) => ARTWORK_OPTIONS.map(a =>
+                    `<option value="${escapeHtml(a.id)}" ${a.id === selectedArt ? 'selected' : ''}>${escapeHtml(a.label)}</option>`
+                ).join('');
+
+                studioRoot.innerHTML = `
+                    <div class="studio-topbar">
+                        <div>
+                            <h2>🛠️ Owner POS Studio</h2>
+                            <p>Configure products &amp; prices (saved via new <strong>index.html</strong>) + generate your permanent obfuscated QR sign.</p>
+                        </div>
+                        <div class="studio-top-actions">
+                            <button type="button" id="btn-studio-preview" class="btn-action" style="background: var(--cyan);">
+                                👀 Preview Storefront
+                            </button>
+                            <button type="button" id="btn-studio-dl-top" class="btn-action" style="background: var(--lime);">
+                                💾 Download index.html
+                            </button>
+                            <button type="button" id="btn-studio-exit" class="btn-action" style="background: #FFE4E6;">
+                                🚪 Exit Setup
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 1: BRANDING & CATEGORIES -->
+                    <div class="studio-card">
+                        <div class="studio-card-header">
+                            <span class="studio-step-pill">🎨 Step 1: Stand Branding &amp; Categories</span>
+                        </div>
+
+                        <div class="studio-grid-2" style="margin-bottom: 18px;">
+                            <div class="studio-field">
+                                <label for="inp-stand-title">Stand Title</label>
+                                <input id="inp-stand-title" type="text" class="studio-input" value="${escapeHtml(storeConfig.title)}">
+                            </div>
+                            <div class="studio-field">
+                                <label for="inp-stand-sub">Hero Subtitle</label>
+                                <input id="inp-stand-sub" type="text" class="studio-input" value="${escapeHtml(storeConfig.subtitle)}">
+                            </div>
+                        </div>
+                        <div class="studio-field" style="margin-bottom: 20px;">
+                            <label for="inp-stand-marquee">Top Scrolling Marquee Text</label>
+                            <input id="inp-stand-marquee" type="text" class="studio-input" value="${escapeHtml(storeConfig.marqueeText)}">
+                        </div>
+
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                            <strong style="font-size:0.9rem; text-transform:uppercase;">Menu Categories</strong>
+                            <button type="button" id="btn-add-category" class="btn-mini" style="background:var(--cyan);">➕ Add Category</button>
+                        </div>
+                        <div id="studio-cat-list" class="cat-editor-list">
+                            ${storeCategories.map((cat, idx) => `
+                                <div class="cat-editor-row" data-cat-idx="${idx}">
+                                    <input type="text" class="studio-input inp-cat-icon" value="${escapeHtml(cat.icon || '🥤')}" aria-label="Category emoji" style="text-align:center;">
+                                    <input type="text" class="studio-input inp-cat-title" value="${escapeHtml(cat.title)}" placeholder="Category Title">
+                                    <select class="studio-select inp-cat-theme" aria-label="Badge color">
+                                        <option value="drinks-tag" ${cat.themeClass === 'drinks-tag' ? 'selected' : ''}>🩵 Cyan Badge</option>
+                                        <option value="snacks-tag" ${cat.themeClass === 'snacks-tag' ? 'selected' : ''}>🩷 Pink Badge</option>
+                                        <option value="yellow-tag" ${cat.themeClass === 'yellow-tag' ? 'selected' : ''}>💛 Yellow Badge</option>
+                                        <option value="lime-tag"   ${cat.themeClass === 'lime-tag' ? 'selected' : ''}>💚 Lime Badge</option>
+                                        <option value="purple-tag" ${cat.themeClass === 'purple-tag' ? 'selected' : ''}>💜 Purple Badge</option>
+                                        <option value="orange-tag" ${cat.themeClass === 'orange-tag' ? 'selected' : ''}>🧡 Orange Badge</option>
+                                    </select>
+                                    <button type="button" class="btn-mini btn-mini-danger btn-del-cat" ${storeCategories.length <= 1 ? 'disabled' : ''} title="Remove category">🗑️</button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: PRODUCTS & PRICING -> EXPORT INDEX.HTML -->
+                    <div class="studio-card">
+                        <div class="studio-card-header">
+                            <span class="studio-step-pill">🍿 Step 2: Products &amp; Pricing (${storeMenu.length} items)</span>
+                            <button type="button" id="btn-add-product" class="btn-action" style="background: var(--cyan); padding: 8px 14px; font-size: 0.92rem;">
+                                ➕ Add New Product
+                            </button>
+                        </div>
+
+                        <div id="studio-item-list" class="item-editor-list">
+                            ${storeMenu.map((item, idx) => {
+                                const artKey = resolveItemArtKey(item);
+                                const isEmoji = artKey === 'emoji';
+                                return `
+                                <div class="item-editor-card" data-item-idx="${idx}">
+                                    <div class="item-editor-top">
+                                        <div class="mini-stage-preview" style="background-color:${escapeHtml(item.bg || '#FEF9C3')};">
+                                            ${buildItemStageHtml(item)}
+                                        </div>
+                                        <div class="studio-field">
+                                            <label>Product Name</label>
+                                            <input type="text" class="studio-input inp-item-name" value="${escapeHtml(item.name)}">
+                                        </div>
+                                        <div class="studio-field">
+                                            <label>Price ($)</label>
+                                            <input type="number" step="0.05" min="0" class="studio-input inp-item-price" value="${Number(item.price || 0).toFixed(2)}">
+                                        </div>
+                                        <div class="studio-field">
+                                            <label>Category</label>
+                                            <select class="studio-select inp-item-cat">
+                                                ${catOptionsHtml(item.category)}
+                                            </select>
+                                        </div>
+                                        <div class="mini-icon-btns">
+                                            <button type="button" class="btn-mini btn-move-up" ${idx === 0 ? 'disabled' : ''} title="Move up">↑</button>
+                                            <button type="button" class="btn-mini btn-move-down" ${idx === storeMenu.length - 1 ? 'disabled' : ''} title="Move down">↓</button>
+                                            <button type="button" class="btn-mini btn-mini-danger btn-del-item" title="Delete product">🗑️</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="item-editor-bottom">
+                                        <div class="studio-field">
+                                            <label>Animated Artwork</label>
+                                            <select class="studio-select inp-item-art">
+                                                ${artOptionsHtml(artKey)}
+                                            </select>
+                                        </div>
+                                        <div class="studio-field">
+                                            <label>Emoji</label>
+                                            <input type="text" class="studio-input inp-item-emoji" value="${escapeHtml(item.emoji || '🍿')}" ${isEmoji ? '' : 'disabled'} style="text-align:center; opacity:${isEmoji ? '1' : '0.45'};">
+                                        </div>
+                                        <div class="studio-field">
+                                            <label>Stage</label>
+                                            <input type="color" class="studio-input inp-item-bg" value="${/^#[0-9a-fA-F]{6}$/.test(item.bg || '') ? item.bg : '#FEF9C3'}" style="padding:3px; height:40px; cursor:pointer;">
+                                        </div>
+                                        <div class="studio-field">
+                                            <label>Hover/Card Tagline</label>
+                                            <input type="text" class="studio-input inp-item-tagline" value="${escapeHtml(item.tagline || '')}">
+                                        </div>
+                                        <div class="studio-field">
+                                            <label>Tap Callout</label>
+                                            <input type="text" class="studio-input inp-item-callout" value="${escapeHtml(item.callout || '')}">
+                                        </div>
+                                        <div class="item-toggles">
+                                            <label class="toggle-chip">
+                                                <input type="checkbox" class="inp-item-show" ${item.show ? 'checked' : ''}> Show
+                                            </label>
+                                            <label class="toggle-chip">
+                                                <input type="checkbox" class="inp-item-soldout" ${item.soldOut ? 'checked' : ''}> Sold Out
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>`;
+                            }).join('')}
+                        </div>
+
+                        <div style="margin-top: 20px; padding-top: 16px; border-top: 3px dashed #E4E4E7; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+                            <div class="studio-notice" style="flex: 1 1 320px;">
+                                💡 <strong>Zero-Reprint Updates:</strong> Downloading <code>index.html</code> saves all branding, categories, products, and prices with <strong>zero payment handles</strong> in the code. Upload it to GitHub anytime—your printed QR code stays unchanged!
+                            </div>
+                            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                                <button type="button" id="btn-copy-html-src" class="btn-action" style="background: var(--yellow);">
+                                    📋 Copy HTML Code
+                                </button>
+                                <button type="button" id="btn-studio-dl-bottom" class="btn-action" style="background: var(--lime);">
+                                    💾 Download Updated index.html
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: PAYMENT HANDLES & PERMANENT OBFUSCATED QR GENERATOR -->
+                    <div class="studio-card">
+                        <div class="studio-card-header">
+                            <span class="studio-step-pill" style="background: var(--cyan);">🔒 Step 3: Payment Handles &amp; Permanent QR Sign</span>
+                        </div>
+
+                        <div class="qr-generator-layout">
+                            <div style="display:flex; flex-direction:column; gap:14px;">
+                                <div class="studio-notice">
+                                    🔒 <strong>QR-Only Handle Obfuscation:</strong> Enter 1, 2, or all 3 handles below. They are packed &amp; obfuscated into your QR code (<code>?k=...</code>) and immediately scrubbed from the buyer's address bar on scan.
+                                </div>
+
+                                <div class="studio-field">
+                                    <label for="inp-qr-baseurl">Your GitHub Static Site URL (https://...)</label>
+                                    <input id="inp-qr-baseurl" type="url" class="studio-input" placeholder="https://yourusername.github.io/snack-shack/" value="${escapeHtml(ownerSiteUrl)}">
+                                </div>
+
+                                <div class="studio-field">
+                                    <label for="inp-qr-cash">💚 Cash App $Cashtag (Optional)</label>
+                                    <input id="inp-qr-cash" type="text" class="studio-input" placeholder="e.g. $MegaSnacks" value="${escapeHtml(ownerDraftHandles.cash)}">
+                                </div>
+
+                                <div class="studio-field">
+                                    <label for="inp-qr-venmo">💙 Venmo @Username (Optional — pre-fills itemized note!)</label>
+                                    <input id="inp-qr-venmo" type="text" class="studio-input" placeholder="e.g. @MegaSnacks" value="${escapeHtml(ownerDraftHandles.venmo)}">
+                                </div>
+
+                                <div class="studio-field">
+                                    <label for="inp-qr-paypal">💛 PayPal.Me Username (Optional)</label>
+                                    <input id="inp-qr-paypal" type="text" class="studio-input" placeholder="e.g. MegaSnacks" value="${escapeHtml(ownerDraftHandles.paypal)}">
+                                </div>
+
+                                <div id="owner-qr-warning" class="studio-warn" hidden></div>
+                            </div>
+
+                            <div class="qr-preview-panel">
+                                <strong class="font-display" style="font-size:1.15rem; text-transform:uppercase;">Permanent Stand QR</strong>
+                                <canvas id="owner-qr-canvas" width="360" height="360"></canvas>
+                                <div id="owner-handle-badges" class="handle-status-badges"></div>
+
+                                <div style="display:flex; flex-direction:column; gap:8px; width:100%; margin-top:4px;">
+                                    <button type="button" id="btn-dl-qr-sign" class="btn-action" style="background: var(--lime); width:100%;">
+                                        🖼️ Download Printable Stand Sign (PNG)
+                                    </button>
+                                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                                        <button type="button" id="btn-dl-qr-raw" class="btn-action" style="background: var(--white); font-size:0.88rem; padding:9px 10px;">
+                                            📥 QR Only (PNG)
+                                        </button>
+                                        <button type="button" id="btn-copy-qr-link" class="btn-action" style="background: var(--yellow); font-size:0.88rem; padding:9px 10px;">
+                                            📋 Copy QR Link
+                                        </button>
+                                    </div>
+                                    <button type="button" id="btn-test-qr-handles" class="btn-action" style="background: var(--cyan); font-size:0.9rem; padding:10px 12px; width:100%;">
+                                        🧪 Test Checkout Buttons in Live Preview
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                bindOwnerStudioEvents();
+                refreshQrStudioWidget();
+            }
+
+            function bindOwnerStudioEvents() {
+                document.getElementById('btn-studio-preview').addEventListener('click', () => {
+                    isPreviewingFromStudio = true;
+                    renderOwnerStudio();
+                });
+
+                document.getElementById('btn-studio-exit').addEventListener('click', () => {
+                    isOwnerStudioActive = false;
+                    isPreviewingFromStudio = false;
+                    try {
+                        window.history.replaceState(null, document.title, window.location.pathname);
+                    } catch (_) { /* ignore */ }
+                    renderStandBranding();
+                    renderMenu();
+                    updateTotals();
+                    renderOwnerStudio();
+                });
+
+                document.getElementById('btn-studio-dl-top').addEventListener('click', downloadUpdatedIndexHtml);
+                document.getElementById('btn-studio-dl-bottom').addEventListener('click', downloadUpdatedIndexHtml);
+
+                document.getElementById('btn-copy-html-src').addEventListener('click', (e) => {
+                    const src = buildCleanIndexHtmlSource();
+                    if (copyTextToClipboardSync(src)) {
+                        const btn = e.currentTarget;
+                        const orig = btn.innerHTML;
+                        btn.innerHTML = '✅ HTML Copied!';
+                        setTimeout(() => { btn.innerHTML = orig; }, 1600);
+                    }
+                });
+
+                // Branding live bindings
+                document.getElementById('inp-stand-title').addEventListener('input', (e) => {
+                    storeConfig.title = e.target.value;
+                    renderStandBranding();
+                });
+                document.getElementById('inp-stand-sub').addEventListener('input', (e) => {
+                    storeConfig.subtitle = e.target.value;
+                });
+                document.getElementById('inp-stand-marquee').addEventListener('input', (e) => {
+                    storeConfig.marqueeText = e.target.value;
+                });
+
+                // Category bindings
+                document.getElementById('btn-add-category').addEventListener('click', () => {
+                    const newId = slugifyId(`cat-${storeCategories.length + 1}`, 'cat');
+                    storeCategories.push({
+                        id: newId,
+                        title: 'New Category',
+                        icon: '⭐',
+                        themeClass: 'yellow-tag'
+                    });
+                    renderOwnerStudio();
+                });
+
+                document.querySelectorAll('.cat-editor-row').forEach(row => {
+                    const idx = Number(row.dataset.catIdx);
+                    const cat = storeCategories[idx];
+                    if (!cat) return;
+
+                    row.querySelector('.inp-cat-icon').addEventListener('input', (e) => {
+                        cat.icon = e.target.value || '⭐';
+                    });
+                    row.querySelector('.inp-cat-title').addEventListener('input', (e) => {
+                        cat.title = e.target.value;
+                    });
+                    row.querySelector('.inp-cat-theme').addEventListener('change', (e) => {
+                        cat.themeClass = e.target.value;
+                    });
+                    row.querySelector('.btn-del-cat').addEventListener('click', () => {
+                        if (storeCategories.length <= 1) return;
+                        const removed = storeCategories.splice(idx, 1)[0];
+                        const fallbackCat = storeCategories[0].id;
+                        storeMenu.forEach(item => {
+                            if (item.category === removed.id) item.category = fallbackCat;
+                        });
+                        renderOwnerStudio();
+                    });
+                });
+
+                // Product bindings
+                document.getElementById('btn-add-product').addEventListener('click', () => {
+                    const defaultCat = storeCategories[0] ? storeCategories[0].id : 'snacks';
+                    storeMenu.push({
+                        id: `item-${Date.now().toString(36)}`,
+                        name: 'New Treat',
+                        price: 1.00,
+                        category: defaultCat,
+                        art: 'emoji',
+                        emoji: '⚡',
+                        tagline: 'Fresh & super tasty!',
+                        callout: 'YUM!! ⚡',
+                        bg: '#DCFCE7',
+                        show: true,
+                        soldOut: false
+                    });
+                    renderOwnerStudio();
+                });
+
+                document.querySelectorAll('.item-editor-card').forEach(cardEl => {
+                    const idx = Number(cardEl.dataset.itemIdx);
+                    const item = storeMenu[idx];
+                    if (!item) return;
+
+                    const previewBox = cardEl.querySelector('.mini-stage-preview');
+                    const refreshMiniPreview = () => {
+                        previewBox.style.backgroundColor = item.bg || '#FEF9C3';
+                        previewBox.innerHTML = buildItemStageHtml(item);
+                    };
+
+                    cardEl.querySelector('.inp-item-name').addEventListener('input', (e) => {
+                        item.name = e.target.value;
+                    });
+                    cardEl.querySelector('.inp-item-price').addEventListener('input', (e) => {
+                        const val = parseFloat(e.target.value);
+                        item.price = Number.isFinite(val) && val >= 0 ? val : 0;
+                    });
+                    cardEl.querySelector('.inp-item-cat').addEventListener('change', (e) => {
+                        item.category = e.target.value;
+                    });
+                    cardEl.querySelector('.inp-item-art').addEventListener('change', (e) => {
+                        item.art = e.target.value;
+                        if (item.art === 'emoji' && !item.emoji) item.emoji = '🍿';
+                        renderOwnerStudio();
+                    });
+                    cardEl.querySelector('.inp-item-emoji').addEventListener('input', (e) => {
+                        item.emoji = e.target.value || '🍿';
+                        refreshMiniPreview();
+                    });
+                    cardEl.querySelector('.inp-item-bg').addEventListener('input', (e) => {
+                        item.bg = e.target.value;
+                        refreshMiniPreview();
+                    });
+                    cardEl.querySelector('.inp-item-tagline').addEventListener('input', (e) => {
+                        item.tagline = e.target.value;
+                    });
+                    cardEl.querySelector('.inp-item-callout').addEventListener('input', (e) => {
+                        item.callout = e.target.value;
+                    });
+                    cardEl.querySelector('.inp-item-show').addEventListener('change', (e) => {
+                        item.show = e.target.checked;
+                    });
+                    cardEl.querySelector('.inp-item-soldout').addEventListener('change', (e) => {
+                        item.soldOut = e.target.checked;
+                    });
+
+                    cardEl.querySelector('.btn-move-up').addEventListener('click', () => {
+                        if (idx <= 0) return;
+                        const tmp = storeMenu[idx - 1];
+                        storeMenu[idx - 1] = storeMenu[idx];
+                        storeMenu[idx] = tmp;
+                        renderOwnerStudio();
+                    });
+                    cardEl.querySelector('.btn-move-down').addEventListener('click', () => {
+                        if (idx >= storeMenu.length - 1) return;
+                        const tmp = storeMenu[idx + 1];
+                        storeMenu[idx + 1] = storeMenu[idx];
+                        storeMenu[idx] = tmp;
+                        renderOwnerStudio();
+                    });
+                    cardEl.querySelector('.btn-del-item').addEventListener('click', () => {
+                        storeMenu.splice(idx, 1);
+                        renderOwnerStudio();
+                    });
+                });
+
+                // QR Generator bindings
+                document.getElementById('inp-qr-baseurl').addEventListener('input', (e) => {
+                    ownerSiteUrl = e.target.value;
+                    refreshQrStudioWidget();
+                });
+                document.getElementById('inp-qr-cash').addEventListener('input', (e) => {
+                    ownerDraftHandles.cash = e.target.value;
+                    refreshQrStudioWidget();
+                });
+                document.getElementById('inp-qr-venmo').addEventListener('input', (e) => {
+                    ownerDraftHandles.venmo = e.target.value;
+                    refreshQrStudioWidget();
+                });
+                document.getElementById('inp-qr-paypal').addEventListener('input', (e) => {
+                    ownerDraftHandles.paypal = e.target.value;
+                    refreshQrStudioWidget();
+                });
+
+                document.getElementById('btn-dl-qr-sign').addEventListener('click', () => downloadPrintableQrSign(false));
+                document.getElementById('btn-dl-qr-raw').addEventListener('click', () => downloadPrintableQrSign(true));
+
+                document.getElementById('btn-copy-qr-link').addEventListener('click', (e) => {
+                    const { url } = computeOwnerQrLink();
+                    if (url && copyTextToClipboardSync(url)) {
+                        const btn = e.currentTarget;
+                        const orig = btn.innerHTML;
+                        btn.innerHTML = '✅ Link Copied!';
+                        setTimeout(() => { btn.innerHTML = orig; }, 1600);
+                    }
+                });
+
+                document.getElementById('btn-test-qr-handles').addEventListener('click', () => {
+                    hiddenHandles = {
+                        cash: sanitizeCashHandle(ownerDraftHandles.cash),
+                        venmo: sanitizeVenmoHandle(ownerDraftHandles.venmo),
+                        paypal: sanitizePaypalHandle(ownerDraftHandles.paypal)
+                    };
+                    try {
+                        const obf = obfuscateHandlesToken(hiddenHandles);
+                        if (obf) sessionStorage.setItem(SESSION_STORAGE_KEY, obf);
+                    } catch (_) { /* ignore */ }
+                    isPreviewingFromStudio = true;
+                    renderOwnerStudio();
+                    spawnCallout('HANDLES LOADED FOR TEST! 🧪', window.innerWidth / 2, 95);
+                });
+            }
+
+            /* ======================================================================
+               8. SELF-CONTAINED CONFETTI CANNON
+               ====================================================================== */
+            function launchConfetti() {
+                const canvas = document.getElementById('confetti-canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+
+                const colors = ['#FFD60A', '#FF4D8D', '#00E5FF', '#39FF14', '#9D4EDD', '#FF7B00'];
+                const pieces = [];
+
+                for (let i = 0; i < 110; i++) {
+                    pieces.push({
+                        x: canvas.width * 0.5 + (Math.random() - 0.5) * 160,
+                        y: canvas.height * 0.55,
+                        vx: (Math.random() - 0.5) * 18,
+                        vy: (Math.random() * -16) - 6,
+                        size: Math.random() * 9 + 6,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        rot: Math.random() * 360,
+                        vRot: (Math.random() - 0.5) * 14
+                    });
+                }
+
+                let frame = 0;
+                function animateConfetti() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    let active = false;
+
+                    pieces.forEach(p => {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.45;
+                        p.vx *= 0.98;
+                        p.rot += p.vRot;
+
+                        if (p.y < canvas.height + 30) {
+                            active = true;
+                            ctx.save();
+                            ctx.translate(p.x, p.y);
+                            ctx.rotate((p.rot * Math.PI) / 180);
+                            ctx.fillStyle = p.color;
+                            ctx.strokeStyle = '#18181B';
+                            ctx.lineWidth = 1.5;
+                            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                            ctx.strokeRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                            ctx.restore();
+                        }
+                    });
+
+                    frame++;
+                    if (active && frame < 180) {
+                        requestAnimationFrame(animateConfetti);
+                    } else {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    }
+                }
+
+                animateConfetti();
+            }
+
+            /* ======================================================================
+               9. EVENT LISTENERS & BOOTSTRAP
+               ====================================================================== */
+            window.addEventListener('DOMContentLoaded', () => {
+                renderStandBranding();
+                renderMenu();
+                updateTotals();
+
+                if (isOwnerStudioActive) {
+                    renderOwnerStudio();
+                }
+
+                document.getElementById('btn-return-studio').addEventListener('click', () => {
+                    isPreviewingFromStudio = false;
+                    renderOwnerStudio();
+                });
+
+                document.getElementById('btn-clear').addEventListener('click', clearStash);
+                document.getElementById('btn-checkout').addEventListener('click', openCheckoutModal);
+                document.getElementById('btn-close-modal').addEventListener('click', closeCheckoutModal);
+
+                document.getElementById('btn-pay-cashapp').addEventListener('click', () => launchProviderPayment('cash'));
+                document.getElementById('btn-pay-venmo').addEventListener('click', () => launchProviderPayment('venmo'));
+                document.getElementById('btn-pay-paypal').addEventListener('click', () => launchProviderPayment('paypal'));
+
+                document.getElementById('btn-copy-receipt').addEventListener('click', copyReceiptList);
+                document.getElementById('btn-new-order').addEventListener('click', startNewOrder);
+
+                document.getElementById('checkout-modal').addEventListener('click', (e) => {
+                    if (e.target.id === 'checkout-modal') closeCheckoutModal();
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') closeCheckoutModal();
+                });
+
+                // Allow entering Owner Studio anytime by adding #setup to the URL bar
+                window.addEventListener('hashchange', () => {
+                    if (checkUrlForSetupTrigger()) {
+                        isOwnerStudioActive = true;
+                        isPreviewingFromStudio = false;
+                        ownerDraftHandles = {
+                            cash: ownerDraftHandles.cash || hiddenHandles.cash || '',
+                            venmo: ownerDraftHandles.venmo || hiddenHandles.venmo || '',
+                            paypal: ownerDraftHandles.paypal || hiddenHandles.paypal || ''
+                        };
+                        renderOwnerStudio();
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
